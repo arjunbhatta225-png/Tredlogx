@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa - Onboarding Step 3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#a7f0ba",
+                    "on-primary-fixed-variant": "#0043ce",
+                    "surface-container-low": "#f4f4f4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#161616",
+                    "tertiary-fixed-dim": "#42be65",
+                    "surface-container-highest": "#c6c6c6",
+                    "primary-container": "#d0e2ff",
+                    "inverse-primary": "#78a9ff",
+                    "error-container": "#fff1f1",
+                    "surface-container-high": "#e0e0e0",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#001d6c",
+                    "on-error-container": "#750e13",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "outline": "#8d8d8d",
+                    "on-secondary-container": "#525252",
+                    "primary": "#0f62fe",
+                    "on-secondary-fixed": "#161616",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#e0e0e0",
+                    "on-background": "#161616",
+                    "tertiary-container": "#a7f0ba",
+                    "on-secondary-fixed-variant": "#525252",
+                    "background": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-surface-variant": "#525252",
+                    "primary-fixed-dim": "#78a9ff",
+                    "surface": "#ffffff",
+                    "primary-fixed": "#d0e2ff",
+                    "inverse-on-surface": "#f4f4f4",
+                    "inverse-surface": "#393939",
+                    "on-tertiary-fixed-variant": "#044317",
+                    "on-tertiary-fixed": "#022d0d",
+                    "surface-tint": "#0f62fe",
+                    "on-tertiary-container": "#044317",
+                    "secondary-container": "#e0e0e0",
+                    "error": "#da1e28",
+                    "secondary": "#6f6f6f",
+                    "on-primary-container": "#161616",
+                    "surface-container": "#f4f4f4",
+                    "surface-bright": "#ffffff",
+                    "surface-variant": "#f4f4f4",
+                    "tertiary": "#198038",
+                    "surface-dim": "#e0e0e0",
+                    "secondary-fixed": "#e0e0e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans"],
+                    "display": ["IBM Plex Sans"],
+                    "body": ["IBM Plex Sans"],
+                    "label": ["IBM Plex Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+<!-- TopNavBar Implementation from JSON -->
+<header class="flex justify-between items-center h-12 w-full px-4 z-50 bg-white border-b border-[#e0e0e0] font-['IBM_Plex_Sans'] text-sm tracking-tight fixed top-0 left-0 right-0">
+<div class="flex items-center gap-4">
+<span class="text-xl font-semibold tracking-tighter text-[#161616]">Tradexa</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[#525252] font-medium">Step 3 of 5</span>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">account_balance_wallet</span>
+<span class="font-medium">Balance: $42,500.24</span>
+</div>
+</div>
+</header>
+<main class="min-h-screen pt-12 flex items-center justify-center bg-surface-container-low px-4">
+<!-- Background Illustration Element -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none opacity-10">
+<img class="w-full h-full object-cover" data-alt="A sophisticated abstract fintech background displaying clean geometric vectors and subtle trading candlestick patterns. The scene is dominated by a crisp IBM Blue and bright white color scheme reflecting a modern enterprise light-mode interface. The lighting is bright and even, emphasizing a sense of clarity and data-driven precision. The composition is balanced and systematic, designed for a high-end financial application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd9Pa8ZDi9dEutq5J5xKt-s3X2uh01LIM5CxCWXStNM7qocArDiUMRd5J_Z79ULEVVBsoDhX09cUvjt6PVW6rX6vS3Y87FJiuz5fq9mncf8sBOVzuVOVyF86wqptTneBSw9bJfzQR9boePNio1s1Ov-wtvy5QToyXJsKbiWPwV12G4ut1dMOi9QpPrO0AzHkMs0VfJTmUxEJSGhrTroltXKa8QUtUgkaCNoCFFNlJJ_2MPZf-y6d_BdG15UOH9ubltiCKvMpQn7g"/>
+</div>
+<!-- Onboarding Container -->
+<div class="relative w-full max-w-xl z-10">
+<!-- Progress Bar Section -->
+<div class="mb-8 px-2">
+<div class="flex justify-between items-end mb-2">
+<h1 class="text-2xl font-semibold tracking-tight text-on-surface">Account Size &amp; Goals</h1>
+<span class="text-sm font-medium text-primary">60% Complete</span>
+</div>
+<div class="h-1 w-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary w-[60%] transition-all duration-500"></div>
+</div>
+</div>
+<!-- Main Card -->
+<div class="bg-surface p-8 border border-outline-variant shadow-sm">
+<form class="space-y-8">
+<!-- Account Size Dropdown -->
+<div class="space-y-2">
+<label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant" for="account-size">
+                            Account size
+                        </label>
+<div class="relative">
+<select class="w-full h-10 px-4 bg-surface-container-low border-b border-outline focus:border-primary focus:ring-0 appearance-none text-sm cursor-pointer" id="account-size">
+<option disabled="" selected="" value="">Select your current capital</option>
+<option value="1k">&lt;$1K</option>
+<option value="1k-10k">$1K-10K</option>
+<option value="10k-50k">$10K-50K</option>
+<option value="50k-100k">$50K-100K</option>
+<option value="100k+">$100K+</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant">keyboard_arrow_down</span>
+</div>
+</div>
+<!-- Monthly Profit Target -->
+<div class="space-y-2">
+<label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant" for="profit-target">
+                            Monthly profit target
+                        </label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="text-on-surface-variant text-sm">$</span>
+</div>
+<input class="w-full h-10 pl-8 pr-4 bg-surface-container-low border-b border-outline focus:border-primary focus:ring-0 text-sm placeholder:text-outline" id="profit-target" placeholder="0.00" type="number"/>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+<span class="text-outline text-xs font-medium">USD</span>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant">Enter the target amount you aim to net each month.</p>
+</div>
+<!-- Risk Tolerance Radio Cards -->
+<div class="space-y-4">
+<label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                            Risk tolerance
+                        </label>
+<div class="grid grid-cols-1 gap-3">
+<!-- Conservative -->
+<label class="relative flex cursor-pointer group">
+<input class="peer sr-only" name="risk" type="radio" value="conservative"/>
+<div class="w-full p-4 border border-outline-variant bg-surface group-hover:bg-surface-container-low peer-checked:bg-primary-container peer-checked:border-primary transition-all flex items-center gap-4">
+<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-surface-container-high peer-checked:bg-primary text-on-surface peer-checked:text-on-primary">
+<span class="material-symbols-outlined">shield_with_heart</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Conservative</p>
+<p class="text-xs text-on-surface-variant">Priority on capital preservation. Low volatility.</p>
+</div>
+<div class="ml-auto opacity-0 peer-checked:opacity-100">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Moderate -->
+<label class="relative flex cursor-pointer group">
+<input checked="" class="peer sr-only" name="risk" type="radio" value="moderate"/>
+<div class="w-full p-4 border border-outline-variant bg-surface group-hover:bg-surface-container-low peer-checked:bg-primary-container peer-checked:border-primary transition-all flex items-center gap-4">
+<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-surface-container-high peer-checked:bg-primary text-on-surface peer-checked:text-on-primary">
+<span class="material-symbols-outlined">balance</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Moderate</p>
+<p class="text-xs text-on-surface-variant">Balanced growth and risk. Standard drawdown.</p>
+</div>
+<div class="ml-auto opacity-0 peer-checked:opacity-100">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Aggressive -->
+<label class="relative flex cursor-pointer group">
+<input class="peer sr-only" name="risk" type="radio" value="aggressive"/>
+<div class="w-full p-4 border border-outline-variant bg-surface group-hover:bg-surface-container-low peer-checked:bg-primary-container peer-checked:border-primary transition-all flex items-center gap-4">
+<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-surface-container-high peer-checked:bg-primary text-on-surface peer-checked:text-on-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Aggressive</p>
+<p class="text-xs text-on-surface-variant">High returns with high volatility exposure.</p>
+</div>
+<div class="ml-auto opacity-0 peer-checked:opacity-100">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="pt-4 flex items-center justify-between">
+<button class="text-sm font-medium text-secondary hover:text-on-surface transition-colors" type="button">
+                            Back
+                        </button>
+<button class="bg-tertiary text-on-tertiary px-8 py-3 text-sm font-semibold flex items-center gap-2 hover:bg-[#0d6b2c] transition-colors shadow-sm active:scale-[0.98]" type="submit">
+                            Next
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Helper Text -->
+<p class="mt-6 text-center text-xs text-on-surface-variant px-12 leading-relaxed">
+                Your goals and account size help our AI calibrate risk management parameters specific to your trading style. You can adjust these settings at any time in your profile.
+            </p>
+</div>
+</main>
+<!-- SideNavBar suppression check: Hidden for transactional onboarding flow -->
+</body></html>

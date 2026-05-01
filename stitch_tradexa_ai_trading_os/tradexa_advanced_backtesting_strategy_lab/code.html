@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#525252",
+                    "surface-container-high": "#e0e0e0",
+                    "on-primary-container": "#161616",
+                    "surface-container-highest": "#c6c6c6",
+                    "inverse-surface": "#393939",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#525252",
+                    "on-primary-fixed": "#001d6c",
+                    "error-container": "#fff1f1",
+                    "inverse-on-surface": "#f4f4f4",
+                    "on-primary-fixed-variant": "#0043ce",
+                    "on-tertiary-container": "#044317",
+                    "on-secondary-fixed": "#161616",
+                    "primary": "#0f62fe",
+                    "outline-variant": "#e0e0e0",
+                    "secondary": "#6f6f6f",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#d0e2ff",
+                    "outline": "#8d8d8d",
+                    "background": "#ffffff",
+                    "surface-container-low": "#f4f4f4",
+                    "surface": "#ffffff",
+                    "on-surface-variant": "#525252",
+                    "on-error-container": "#750e13",
+                    "tertiary-container": "#a7f0ba",
+                    "surface-tint": "#0f62fe",
+                    "surface-bright": "#ffffff",
+                    "secondary-container": "#e0e0e0",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#d0e2ff",
+                    "on-tertiary-fixed-variant": "#044317",
+                    "primary-fixed-dim": "#78a9ff",
+                    "tertiary": "#198038",
+                    "on-surface": "#161616",
+                    "on-tertiary-fixed": "#022d0d",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#f4f4f4",
+                    "surface-container": "#f4f4f4",
+                    "inverse-primary": "#78a9ff",
+                    "secondary-fixed": "#e0e0e0",
+                    "tertiary-fixed-dim": "#42be65",
+                    "surface-dim": "#e0e0e0",
+                    "error": "#da1e28",
+                    "tertiary-fixed": "#a7f0ba",
+                    "on-background": "#161616",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans"],
+                    "display": ["IBM Plex Sans"],
+                    "body": ["IBM Plex Sans"],
+                    "label": ["IBM Plex Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; background-color: #0A0E27; color: white; }
+        .glass-card {
+            background: rgba(22, 22, 22, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .teal-accent { color: #20c997; }
+        .bg-teal-accent { background-color: #20c997; }
+        .border-teal-accent { border-color: #20c997; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #161616; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #393939; }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-4 z-40 bg-[#161616] border-r border-[#393939] w-64">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-[#0f62fe] flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">query_stats</span>
+</div>
+<div>
+<h1 class="font-bold text-white tracking-tighter leading-none">Tradexa AI</h1>
+<span class="text-[10px] text-[#a8a8a8] uppercase tracking-widest">Pro OS</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">dashboard</span>
+<span class="text-xs font-medium">Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">auto_stories</span>
+<span class="text-xs font-medium">Journal</span>
+</a>
+<a class="flex items-center px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">swap_horiz</span>
+<span class="text-xs font-medium">Trades</span>
+</a>
+<a class="flex items-center px-6 py-3 bg-[#262626] text-[#78a9ff] border-l-4 border-[#0f62fe] transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">query_stats</span>
+<span class="text-xs font-medium">Analytics</span>
+</a>
+<a class="flex items-center px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">speed</span>
+<span class="text-xs font-medium">Performance</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-[#393939] pt-4">
+<a class="flex items-center px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">settings</span>
+<span class="text-xs font-medium">Settings</span>
+</a>
+<a class="flex items-center px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">help</span>
+<span class="text-xs font-medium">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen bg-[#0A0E27]">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-12 w-full px-8 z-50 bg-[#161616] border-b border-[#393939]">
+<div class="flex items-center gap-8">
+<span class="text-xl font-semibold tracking-tighter text-white">Tradexa</span>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2 text-[#a8a8a8] text-sm">search</span>
+<input class="bg-[#262626] border-none text-xs text-white pl-8 pr-4 py-1.5 focus:ring-1 focus:ring-[#0f62fe] w-64" placeholder="Search strategies..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-2 py-1 bg-tertiary/10 border border-tertiary/20 rounded">
+<span class="material-symbols-outlined text-tertiary text-xs">verified</span>
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-tight">Broker Data Verified</span>
+</div>
+<span class="font-['IBM_Plex_Sans'] text-sm tracking-tight text-[#a8a8a8]">Balance: <span class="text-white font-semibold">$42,500.24</span></span>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-[#a8a8a8] hover:text-white transition-colors">notifications</button>
+<button class="material-symbols-outlined text-[#a8a8a8] hover:text-white transition-colors">account_balance_wallet</button>
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#0f62fe] to-[#20c997] flex items-center justify-center text-[10px] font-bold text-white">JD</div>
+</div>
+</div>
+</header>
+<!-- Backtesting Interface Split -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Panel: Institutional Infrastructure (350px - 400px fixed range) -->
+<section class="w-[380px] border-r border-[#393939] bg-[#0A0E27] flex flex-col overflow-y-auto custom-scrollbar">
+<!-- Historical Data Engine -->
+<div class="p-6 border-b border-[#393939] space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#0f62fe] text-lg">database</span>
+<h3 class="text-xs font-bold text-white uppercase tracking-wider">Historical Data Engine</h3>
+</div>
+<div class="space-y-3">
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] uppercase font-bold tracking-widest">Date Range</label>
+<div class="grid grid-cols-2 gap-2">
+<input class="w-full bg-[#161616] border border-[#393939] text-[11px] py-1.5 px-2 focus:border-[#0f62fe] outline-none text-white" type="date" value="2023-01-01"/>
+<input class="w-full bg-[#161616] border border-[#393939] text-[11px] py-1.5 px-2 focus:border-[#0f62fe] outline-none text-white" type="date" value="2023-12-31"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] uppercase font-bold tracking-widest">Timeframe Selector</label>
+<div class="grid grid-cols-4 gap-1">
+<button class="py-1.5 text-[10px] bg-[#262626] border border-[#393939] hover:border-[#0f62fe]">1m</button>
+<button class="py-1.5 text-[10px] bg-[#262626] border border-[#393939] hover:border-[#0f62fe]">5m</button>
+<button class="py-1.5 text-[10px] bg-[#0f62fe] border border-[#0f62fe] font-bold">15m</button>
+<button class="py-1.5 text-[10px] bg-[#262626] border border-[#393939] hover:border-[#0f62fe]">1h</button>
+<button class="py-1.5 text-[10px] bg-[#262626] border border-[#393939] hover:border-[#0f62fe]">4h</button>
+<button class="py-1.5 text-[10px] bg-[#262626] border border-[#393939] hover:border-[#0f62fe]">D1</button>
+<button class="py-1.5 text-[10px] bg-[#262626] border border-[#393939] hover:border-[#0f62fe]">W1</button>
+<button class="py-1.5 text-[10px] bg-[#262626] border border-[#393939] hover:border-[#0f62fe]">MN</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Strategy Tester -->
+<div class="p-6 border-b border-[#393939] space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#20c997] text-lg">science</span>
+<h3 class="text-xs font-bold text-white uppercase tracking-wider">Strategy Tester</h3>
+</div>
+<div class="space-y-3">
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] uppercase font-bold tracking-widest">Strategy Name</label>
+<input class="w-full bg-[#161616] border border-[#393939] text-xs py-2 px-3 focus:border-[#0f62fe] outline-none text-white" type="text" value="Mean Reversion Quant v2.1"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] uppercase font-bold tracking-widest">Conditions (Entry/Exit)</label>
+<textarea class="w-full bg-[#161616] border border-[#393939] text-[10px] py-2 px-3 focus:border-[#0f62fe] outline-none text-white font-mono h-20 resize-none" placeholder="Logic definition...">if (rsi &lt; 30 &amp;&amp; close &gt; ema(200)):
+    buy_limit(current_low - atr(1) * 2)
+if (rsi &gt; 70 or close &lt; sl):
+    sell_market()</textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] uppercase font-bold tracking-widest">Risk %</label>
+<input class="w-full bg-[#161616] border border-[#393939] text-xs py-2 px-3 focus:border-[#0f62fe] outline-none" step="0.1" type="number" value="1.5"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] uppercase font-bold tracking-widest">RR Target</label>
+<input class="w-full bg-[#161616] border border-[#393939] text-xs py-2 px-3 focus:border-[#0f62fe] outline-none" step="0.1" type="number" value="2.5"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] uppercase font-bold tracking-widest">Filters</label>
+<div class="flex flex-wrap gap-2">
+<label class="flex items-center gap-1.5 cursor-pointer">
+<input checked="" class="w-3 h-3 bg-[#161616] border-[#393939] text-[#0f62fe] rounded focus:ring-0" type="checkbox"/>
+<span class="text-[10px] text-white">Session</span>
+</label>
+<label class="flex items-center gap-1.5 cursor-pointer">
+<input checked="" class="w-3 h-3 bg-[#161616] border-[#393939] text-[#0f62fe] rounded focus:ring-0" type="checkbox"/>
+<span class="text-[10px] text-white">Trend Confluence</span>
+</label>
+<label class="flex items-center gap-1.5 cursor-pointer">
+<input class="w-3 h-3 bg-[#161616] border-[#393939] text-[#0f62fe] rounded focus:ring-0" type="checkbox"/>
+<span class="text-[10px] text-white">News Events</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Simulation Suite -->
+<div class="p-6 space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#da1e28] text-lg">psychology_alt</span>
+<h3 class="text-xs font-bold text-white uppercase tracking-wider">Simulation Suite</h3>
+</div>
+<div class="grid grid-cols-2 gap-x-4 gap-y-3">
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] font-bold">Spread (pips)</label>
+<input class="w-full bg-[#161616] border border-[#393939] text-xs py-1.5 px-2 outline-none" type="number" value="0.8"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] font-bold">Commission ($)</label>
+<input class="w-full bg-[#161616] border border-[#393939] text-xs py-1.5 px-2 outline-none" type="number" value="3.5"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] font-bold">Slippage (%)</label>
+<input class="w-full bg-[#161616] border border-[#393939] text-xs py-1.5 px-2 outline-none" type="number" value="0.02"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] text-[#a8a8a8] font-bold">Margin Limit</label>
+<select class="w-full bg-[#161616] border border-[#393939] text-[10px] py-1.5 px-2 outline-none text-white">
+<option>1:100 Institutional</option>
+<option>1:30 Standard</option>
+</select>
+</div>
+</div>
+</div>
+<div class="p-6 mt-auto">
+<button class="w-full bg-[#0f62fe] hover:bg-[#0353e9] py-3.5 flex items-center justify-center gap-2 font-bold transition-all transform active:scale-[0.98] shadow-lg shadow-blue-900/20">
+<span class="material-symbols-outlined text-xl">play_circle</span>
+                    EXECUTE BACKTEST
+                </button>
+</div>
+</section>
+<!-- Right Panel: Results Dashboard -->
+<section class="flex-1 bg-[#0A0E27] p-8 flex flex-col gap-6 overflow-y-auto custom-scrollbar">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-1">Institutional Backtest Results</h2>
+<p class="text-xs text-[#a8a8a8]">ID: BT-992-AXV • Generated 2 mins ago</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-[#161616] border border-[#393939] px-4 py-2 text-[11px] font-medium hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export Full Report
+                    </button>
+</div>
+</div>
+<!-- KPI Row -->
+<div class="grid grid-cols-6 gap-3">
+<div class="glass-card p-4 border-l-2 border-primary">
+<p class="text-[10px] text-[#a8a8a8] font-bold uppercase tracking-widest mb-1">Win Rate</p>
+<p class="text-2xl font-semibold text-[#20c997]">64.2%</p>
+<p class="text-[10px] text-[#a8a8a8] mt-2">Optimal range</p>
+</div>
+<div class="glass-card p-4">
+<p class="text-[10px] text-[#a8a8a8] font-bold uppercase tracking-widest mb-1">Net Profit</p>
+<p class="text-2xl font-semibold">+$14,240</p>
+<p class="text-[10px] text-tertiary-fixed-dim mt-2">+33.5% ROI</p>
+</div>
+<div class="glass-card p-4">
+<p class="text-[10px] text-[#a8a8a8] font-bold uppercase tracking-widest mb-1">Max Drawdown</p>
+<p class="text-2xl font-semibold text-[#da1e28]">-8.4%</p>
+<p class="text-[10px] text-[#a8a8a8] mt-2">Recovery: 12 days</p>
+</div>
+<div class="glass-card p-4">
+<p class="text-[10px] text-[#a8a8a8] font-bold uppercase tracking-widest mb-1">Profit Factor</p>
+<p class="text-2xl font-semibold">2.41</p>
+<p class="text-[10px] text-tertiary-fixed-dim mt-2">High Efficiency</p>
+</div>
+<div class="glass-card p-4">
+<p class="text-[10px] text-[#a8a8a8] font-bold uppercase tracking-widest mb-1">Avg RR</p>
+<p class="text-2xl font-semibold">1:2.4</p>
+<p class="text-[10px] text-[#a8a8a8] mt-2">Realized target</p>
+</div>
+<div class="glass-card p-4">
+<p class="text-[10px] text-[#a8a8a8] font-bold uppercase tracking-widest mb-1">Sharpe</p>
+<p class="text-2xl font-semibold">3.12</p>
+<p class="text-[10px] text-tertiary-fixed-dim mt-2">Top Tier Performance</p>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-6 flex-1 min-h-[500px]">
+<!-- Main Chart Area -->
+<div class="col-span-3 flex flex-col gap-6">
+<div class="flex-1 glass-card p-6 flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-sm font-bold text-white uppercase tracking-widest">Detailed Equity Curve</h3>
+<p class="text-xs text-[#a8a8a8]">Equity vs Drawdown Simulation (Real-world Adjusted)</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-2 bg-[#0f62fe]"></div>
+<span class="text-[10px] text-[#a8a8a8]">Equity</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-2 bg-[#20c997] opacity-40"></div>
+<span class="text-[10px] text-[#a8a8a8]">Drawdown</span>
+</div>
+</div>
+</div>
+<div class="flex-1 w-full relative group">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#20c997" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#20c997" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<line stroke="#ffffff10" stroke-width="1" x1="0" x2="1000" y1="100" y2="100"></line>
+<line stroke="#ffffff10" stroke-width="1" x1="0" x2="1000" y1="200" y2="200"></line>
+<line stroke="#ffffff10" stroke-width="1" x1="0" x2="1000" y1="300" y2="300"></line>
+<path d="M0 380 Q 100 360, 200 320 T 400 250 T 600 180 T 800 120 T 1000 60 L 1000 400 L 0 400 Z" fill="url(#chartGradient)"></path>
+<path d="M0 380 Q 100 360, 200 320 T 400 250 T 600 180 T 800 120 T 1000 60" fill="none" stroke="#20c997" stroke-width="2.5"></path>
+<circle cx="400" cy="250" fill="#0f62fe" r="3"></circle>
+<circle cx="800" cy="120" fill="#0f62fe" r="3"></circle>
+</svg>
+</div>
+</div>
+<!-- Recent Performance Log Snippet -->
+<div class="glass-card overflow-hidden">
+<div class="p-4 border-b border-[#393939] flex justify-between items-center bg-[#1a1a1a]">
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-[#a8a8a8]">Detailed Trade Log</h4>
+<button class="text-[10px] text-[#78a9ff] hover:underline">Full Analytics Journal</button>
+</div>
+<table class="w-full text-left">
+<thead class="bg-[#262626]">
+<tr>
+<th class="p-3 text-[10px] font-bold text-[#a8a8a8] uppercase">Time</th>
+<th class="p-3 text-[10px] font-bold text-[#a8a8a8] uppercase">Side</th>
+<th class="p-3 text-[10px] font-bold text-[#a8a8a8] uppercase">Entry</th>
+<th class="p-3 text-[10px] font-bold text-[#a8a8a8] uppercase">Exit</th>
+<th class="p-3 text-[10px] font-bold text-[#a8a8a8] uppercase">Slippage</th>
+<th class="p-3 text-[10px] font-bold text-[#a8a8a8] uppercase">P&amp;L</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#393939] text-[11px]">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="p-3">12-24 14:30</td>
+<td class="p-3 font-bold text-[#20c997]">LONG</td>
+<td class="p-3 font-mono">43,241.50</td>
+<td class="p-3 font-mono">44,120.00</td>
+<td class="p-3 text-[#a8a8a8]">-0.01%</td>
+<td class="p-3 text-[#20c997] font-bold">+$1,240.20</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="p-3">12-24 10:15</td>
+<td class="p-3 font-bold text-[#da1e28]">SHORT</td>
+<td class="p-3 font-mono">42,900.00</td>
+<td class="p-3 font-mono">42,750.00</td>
+<td class="p-3 text-[#a8a8a8]">-0.03%</td>
+<td class="p-3 text-[#da1e28] font-bold">-$150.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- AI Coaching Side Panel -->
+<div class="flex flex-col gap-6">
+<div class="glass-card p-6 flex flex-col h-full border-t-2 border-[#0f62fe]">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-[#0f62fe]">auto_awesome</span>
+<h3 class="text-xs font-bold text-white uppercase tracking-widest">AI Backtest Coach</h3>
+</div>
+<div class="space-y-6">
+<div class="p-3 bg-[#0f62fe10] border border-[#0f62fe20] rounded">
+<p class="text-[11px] leading-relaxed text-[#78a9ff] italic">
+                                    "Strategy shows exceptional strength on <span class="font-bold text-white">BTC 4H</span> sessions but remains structurally weak on <span class="font-bold text-white">ETH 1H</span> intraday noise."
+                                </p>
+</div>
+<div class="space-y-4">
+<h4 class="text-[10px] font-bold text-[#a8a8a8] uppercase">Critical Insights</h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-2 text-[11px]">
+<span class="material-symbols-outlined text-[#20c997] text-sm mt-0.5">check_circle</span>
+<span>72% of gains occur during New York AM session. Consider tighter trading window.</span>
+</li>
+<li class="flex items-start gap-2 text-[11px]">
+<span class="material-symbols-outlined text-[#da1e28] text-sm mt-0.5">warning</span>
+<span>Slippage sensitivity is high. Current slippage settings reduce net ROI by 4.2%.</span>
+</li>
+<li class="flex items-start gap-2 text-[11px]">
+<span class="material-symbols-outlined text-[#78a9ff] text-sm mt-0.5">info</span>
+<span>Drawdown correlation matches high-volatility news events. Suggest 'News Filter' activation.</span>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-6 border-t border-[#393939] space-y-3">
+<h4 class="text-[10px] font-bold text-[#a8a8a8] uppercase">Optimization Score</h4>
+<div class="w-full bg-[#161616] h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#0f62fe] h-full w-[88%] shadow-[0_0_8px_rgba(15,98,254,0.4)]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px]">
+<span class="text-[#a8a8a8]">Infrastructure Confidence</span>
+<span class="text-white font-bold">88/100</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Decorative Background Element -->
+<div class="fixed bottom-8 right-8 w-64 h-64 opacity-5 pointer-events-none">
+<img alt="decorative grid" class="w-full h-full object-contain filter grayscale invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtdwYC0R1LH4GdJi-hFvufDRHXMV_mJdl5-LKjbikJdUJuuO1az29Bx9LfKctXlo5dkr4oLi2SsEDGgnIx82SMWwQ5WlKai0PHs_BCZt402Z8HSBW5vkyvlTRkYPEMfAXvt06_TTR5JLaQeFUuFk0WNUWF6A_FDvHo1UUdQKzhrW08a2ra1k3MPPiwIMA6Cf1zqSE2umAe9WRDWYHsZ5c__m7Q-bYYU3rJa7LvbBFu5xB2XKgXNgQ6aIw1Sise4hRpUYrCRrEewQ"/>
+</div>
+</body></html>

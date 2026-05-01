@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa - Account Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error": "#da1e28",
+                "secondary-fixed-dim": "#c6c6c6",
+                "surface-container-low": "#f4f4f4",
+                "surface-container": "#f4f4f4",
+                "surface-dim": "#e0e0e0",
+                "tertiary": "#198038",
+                "on-primary-fixed-variant": "#0043ce",
+                "secondary-container": "#e0e0e0",
+                "on-primary-fixed": "#001d6c",
+                "inverse-surface": "#393939",
+                "secondary": "#6f6f6f",
+                "primary": "#0f62fe",
+                "on-surface-variant": "#525252",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#42be65",
+                "on-surface": "#161616",
+                "surface-bright": "#ffffff",
+                "on-primary": "#ffffff",
+                "on-background": "#161616",
+                "surface-container-high": "#e0e0e0",
+                "background": "#ffffff",
+                "on-primary-container": "#161616",
+                "surface-container-lowest": "#ffffff",
+                "outline-variant": "#e0e0e0",
+                "inverse-on-surface": "#f4f4f4",
+                "tertiary-fixed": "#a7f0ba",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed": "#161616",
+                "on-error": "#ffffff",
+                "on-tertiary-fixed-variant": "#044317",
+                "on-tertiary-fixed": "#022d0d",
+                "tertiary-container": "#a7f0ba",
+                "surface": "#ffffff",
+                "surface-variant": "#f4f4f4",
+                "on-error-container": "#750e13",
+                "on-secondary-container": "#525252",
+                "error-container": "#fff1f1",
+                "surface-tint": "#0f62fe",
+                "outline": "#8d8d8d",
+                "on-secondary-fixed-variant": "#525252",
+                "primary-container": "#d0e2ff",
+                "secondary-fixed": "#e0e0e0",
+                "primary-fixed": "#d0e2ff",
+                "primary-fixed-dim": "#78a9ff",
+                "inverse-primary": "#78a9ff",
+                "surface-container-highest": "#c6c6c6",
+                "on-tertiary-container": "#044317"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["IBM Plex Sans"],
+                "display": ["IBM Plex Sans"],
+                "body": ["IBM Plex Sans"],
+                "label": ["IBM Plex Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center h-12 w-full px-4 z-50 fixed top-0 border-b border-[#e0e0e0] bg-white font-['IBM_Plex_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-6">
+<span class="text-xl font-semibold tracking-tighter text-[#161616]">Tradexa</span>
+<div class="hidden md:flex items-center gap-4">
+<nav class="flex gap-4">
+<a class="text-[#525252] hover:bg-[#f4f4f4] px-2 py-1 transition-colors" href="#">Dashboard</a>
+<a class="text-[#525252] hover:bg-[#f4f4f4] px-2 py-1 transition-colors" href="#">Markets</a>
+<a class="text-[#525252] hover:bg-[#f4f4f4] px-2 py-1 transition-colors" href="#">Portfolio</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden sm:block text-secondary text-xs">Balance: $42,500.24</span>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-[#f4f4f4] transition-colors"><span class="material-symbols-outlined text-on-surface">notifications</span></button>
+<button class="p-2 hover:bg-[#f4f4f4] transition-colors"><span class="material-symbols-outlined text-on-surface">account_balance_wallet</span></button>
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-4 z-40 bg-[#f4f4f4] border-r border-[#e0e0e0] w-64 pt-16">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h2 class="font-bold text-[#161616] text-sm leading-tight">Tradexa AI</h2>
+<p class="text-[10px] text-secondary uppercase tracking-widest">Pro OS</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all font-medium text-xs" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all font-medium text-xs" href="#">
+<span class="material-symbols-outlined text-lg">auto_stories</span>
+<span>Journal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all font-medium text-xs" href="#">
+<span class="material-symbols-outlined text-lg">swap_horiz</span>
+<span>Trades</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all font-medium text-xs" href="#">
+<span class="material-symbols-outlined text-lg">query_stats</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all font-medium text-xs" href="#">
+<span class="material-symbols-outlined text-lg">speed</span>
+<span>Performance</span>
+</a>
+</nav>
+<div class="px-4 pt-4 border-t border-[#e0e0e0] space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-[#0f62fe] border-l-4 border-[#0f62fe] transition-all font-medium text-xs" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all font-medium text-xs" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 pt-12 min-h-screen">
+<div class="max-w-6xl mx-auto p-8">
+<header class="mb-10">
+<h1 class="text-3xl font-bold text-on-surface tracking-tight">Account Settings</h1>
+<p class="text-secondary mt-1">Manage your professional trading environment and security preferences.</p>
+</header>
+<div class="grid grid-cols-12 gap-8 items-start">
+<!-- Sub-Navigation (Vertical Tabs) -->
+<nav class="col-span-12 md:col-span-3 space-y-1 sticky top-24">
+<a class="flex items-center justify-between px-4 py-3 bg-surface-container-high border-l-4 border-primary text-primary font-semibold text-sm" href="#profile">
+<span>Profile</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 hover:bg-surface-container text-on-surface-variant font-medium text-sm transition-colors border-l-4 border-transparent" href="#trading">
+<span>Trading Preferences</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 hover:bg-surface-container text-on-surface-variant font-medium text-sm transition-colors border-l-4 border-transparent" href="#security">
+<span>Security &amp; Access</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 hover:bg-surface-container text-on-surface-variant font-medium text-sm transition-colors border-l-4 border-transparent" href="#notifications">
+<span>Notifications</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 hover:bg-surface-container text-on-surface-variant font-medium text-sm transition-colors border-l-4 border-transparent" href="#billing">
+<span>Billing &amp; Plan</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+</nav>
+<!-- Content Area -->
+<div class="col-span-12 md:col-span-9 space-y-12 pb-24">
+<!-- Profile Section -->
+<section class="scroll-mt-24" id="profile">
+<div class="flex items-center justify-between mb-6 border-b border-outline-variant pb-4">
+<h2 class="text-xl font-semibold text-on-surface">Profile Information</h2>
+<button class="bg-primary text-white px-6 py-2 text-sm font-medium hover:opacity-90 transition-opacity">Save Changes</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="md:col-span-2 flex items-center gap-6 p-6 bg-surface-container">
+<div class="relative group">
+<img alt="Profile Avatar" class="w-24 h-24 object-cover" data-alt="A professional headshot of a mid-30s trader in a bright, modern studio. The lighting is crisp and clean, reflecting a high-end corporate aesthetic with a minimalist white background. The subject is wearing a sharp navy blue blazer, conveying expertise and confidence in a sleek financial technology environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwdpWEWNobkadPvdOnwUtm5rPb0J6aiPHkd74k8z88QtAKdti9E9bjdoLLtvxaVGIem5uwE6iZY1KAlJRPsdmCgUyVKRqOs7Dg12mEgRh4YNscsIQ3gCs4GJDwGJ60CddgOzBEGFuvwsRXWUgVCgZhbD_XgXzeJ1t2c41ln90EGLpr6ZCwT8Tsyukft3dOvpIxojFX2vKWW4rlYmGaYip_TSXLsDDBSItSkGi4iXxHCdaxwfFpVSwl9L6vJ-oDlXjSDTuaI5xyiA"/>
+<button class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white">photo_camera</span>
+</button>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">Profile Photo</h3>
+<p class="text-xs text-secondary mb-3">JPG, GIF or PNG. Max size of 800K</p>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs border border-outline text-on-surface hover:bg-white transition-colors">Upload New</button>
+<button class="px-3 py-1.5 text-xs text-error hover:bg-error-container transition-colors">Remove</button>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-medium text-secondary-container text-on-secondary-container">Full Name</label>
+<input class="w-full bg-surface-container border-b border-outline p-2.5 text-sm focus:outline-none focus:border-primary" type="text" value="Alexander Sterling"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-medium text-on-secondary-container">Email Address</label>
+<input class="w-full bg-surface-container border-b border-outline p-2.5 text-sm focus:outline-none focus:border-primary" type="email" value="alex.sterling@tradexa.ai"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-medium text-on-secondary-container">Timezone</label>
+<select class="w-full bg-surface-container border-b border-outline p-2.5 text-sm focus:outline-none focus:border-primary appearance-none">
+<option>(GMT-05:00) Eastern Time (US &amp; Canada)</option>
+<option>(GMT+00:00) London, United Kingdom</option>
+<option>(GMT+08:00) Hong Kong, Singapore</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-medium text-on-secondary-container">Preferred Currency</label>
+<select class="w-full bg-surface-container border-b border-outline p-2.5 text-sm focus:outline-none focus:border-primary appearance-none">
+<option>USD ($)</option>
+<option>EUR (€)</option>
+<option>GBP (£)</option>
+<option>BTC (₿)</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Trading Preferences Section -->
+<section class="scroll-mt-24" id="trading">
+<div class="flex items-center justify-between mb-6 border-b border-outline-variant pb-4">
+<h2 class="text-xl font-semibold text-on-surface">Trading Preferences</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 bg-surface-container space-y-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg">analytics</span>
+<span class="text-xs font-bold uppercase tracking-wider">Default Market</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface">Forex Major</span>
+<input checked="" class="text-primary focus:ring-0" name="market" type="radio"/>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface">Crypto Spot</span>
+<input class="text-primary focus:ring-0" name="market" type="radio"/>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface">Indices</span>
+<input class="text-primary focus:ring-0" name="market" type="radio"/>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container space-y-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg">bolt</span>
+<span class="text-xs font-bold uppercase tracking-wider">Default Leverage</span>
+</div>
+<div class="space-y-4">
+<input class="w-full h-1 bg-outline-variant accent-primary appearance-none" max="100" min="1" type="range" value="20"/>
+<div class="flex justify-between text-[10px] font-bold text-secondary">
+<span>1X</span>
+<span class="text-primary text-sm">20X</span>
+<span>100X</span>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container space-y-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg">shield_with_heart</span>
+<span class="text-xs font-bold uppercase tracking-wider">Risk Per Trade</span>
+</div>
+<div class="flex items-center gap-3">
+<input class="w-20 bg-white border border-outline text-center p-1.5 text-sm" step="0.1" type="number" value="1.5"/>
+<span class="text-on-surface font-semibold">%</span>
+</div>
+<p class="text-[10px] text-secondary leading-normal">Automatic lot sizing will be calculated based on your current account balance.</p>
+</div>
+</div>
+</section>
+<!-- Security Section -->
+<section class="scroll-mt-24" id="security">
+<div class="flex items-center justify-between mb-6 border-b border-outline-variant pb-4">
+<h2 class="text-xl font-semibold text-on-surface">Security &amp; Access</h2>
+</div>
+<div class="space-y-4">
+<!-- Change Password Row -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-6 bg-surface-container gap-4">
+<div>
+<h3 class="font-semibold text-on-surface">Account Password</h3>
+<p class="text-xs text-secondary">Last updated 4 months ago. Strong passwords help protect your assets.</p>
+</div>
+<button class="px-6 py-2 border border-outline text-sm font-medium hover:bg-white transition-colors">Change Password</button>
+</div>
+<!-- 2FA Row -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-6 bg-surface-container gap-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface flex items-center gap-2">
+                                            Two-Factor Authentication
+                                            <span class="px-2 py-0.5 bg-tertiary/10 text-tertiary text-[10px] font-bold uppercase tracking-wider rounded">Enabled</span>
+</h3>
+<p class="text-xs text-secondary">Secured with Google Authenticator. Protects your account from unauthorized withdrawals.</p>
+</div>
+</div>
+<button class="px-6 py-2 border border-error text-error text-sm font-medium hover:bg-error-container transition-colors">Disable 2FA</button>
+</div>
+<!-- Active Sessions Card -->
+<div class="p-6 bg-surface-container">
+<h3 class="font-semibold text-on-surface mb-4">Current Active Sessions</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between text-xs py-2 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">desktop_windows</span>
+<div>
+<p class="font-medium text-on-surface">Chrome on Windows 11 — NYC, USA</p>
+<p class="text-secondary opacity-70">IP: 192.168.1.1 — Active now</p>
+</div>
+</div>
+<span class="text-tertiary font-bold">CURRENT</span>
+</div>
+<div class="flex items-center justify-between text-xs py-2 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">smartphone</span>
+<div>
+<p class="font-medium text-on-surface">Tradexa Mobile on iPhone 15 — NYC, USA</p>
+<p class="text-secondary opacity-70">IP: 172.20.10.4 — 2 hours ago</p>
+</div>
+</div>
+<button class="text-error hover:underline">Revoke</button>
+</div>
+</div>
+<button class="mt-4 text-xs font-semibold text-primary flex items-center gap-1">
+                                    Log out from all other devices
+                                    <span class="material-symbols-outlined text-sm">logout</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Advanced Card Grid (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container p-6 border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary mb-2">api</span>
+<h3 class="text-on-surface font-semibold mb-1">API Management</h3>
+<p class="text-xs text-secondary leading-relaxed mb-4">Create and manage API keys for external terminal integrations and automated trading bots.</p>
+<a class="text-sm font-bold text-primary hover:underline" href="#">View Keys →</a>
+</div>
+<div class="bg-surface-container p-6">
+<span class="material-symbols-outlined text-on-surface-variant mb-2">history_edu</span>
+<h3 class="text-on-surface font-semibold mb-1">Activity Log</h3>
+<p class="text-xs text-secondary leading-relaxed mb-4">Review all administrative and security actions taken on your account in the last 90 days.</p>
+<a class="text-sm font-bold text-on-surface hover:underline" href="#">Download CSV →</a>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Meta -->
+<footer class="ml-64 border-t border-outline-variant py-6 px-8 bg-surface-container-lowest">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[10px] text-secondary-fixed-dim uppercase tracking-widest">© 2024 Tradexa AI Systems. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-xs text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-xs text-secondary hover:text-primary transition-colors" href="#">Security Disclosure</a>
+</div>
+</div>
+</footer>
+</body></html>

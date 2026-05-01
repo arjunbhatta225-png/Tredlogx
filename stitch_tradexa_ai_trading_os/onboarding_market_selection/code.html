@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa Onboarding - Market Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#a7f0ba",
+                    "on-primary-fixed-variant": "#0043ce",
+                    "surface-container-low": "#f4f4f4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#161616",
+                    "tertiary-fixed-dim": "#42be65",
+                    "surface-container-highest": "#c6c6c6",
+                    "primary-container": "#d0e2ff",
+                    "inverse-primary": "#78a9ff",
+                    "error-container": "#fff1f1",
+                    "surface-container-high": "#e0e0e0",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#001d6c",
+                    "on-error-container": "#750e13",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "outline": "#8d8d8d",
+                    "on-secondary-container": "#525252",
+                    "primary": "#0f62fe",
+                    "on-secondary-fixed": "#161616",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#e0e0e0",
+                    "on-background": "#161616",
+                    "tertiary-container": "#a7f0ba",
+                    "on-secondary-fixed-variant": "#525252",
+                    "background": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-surface-variant": "#525252",
+                    "primary-fixed-dim": "#78a9ff",
+                    "surface": "#ffffff",
+                    "primary-fixed": "#d0e2ff",
+                    "inverse-on-surface": "#f4f4f4",
+                    "inverse-surface": "#393939",
+                    "on-tertiary-fixed-variant": "#044317",
+                    "on-tertiary-fixed": "#022d0d",
+                    "surface-tint": "#0f62fe",
+                    "on-tertiary-container": "#044317",
+                    "secondary-container": "#e0e0e0",
+                    "error": "#da1e28",
+                    "secondary": "#6f6f6f",
+                    "on-primary-container": "#161616",
+                    "surface-container": "#f4f4f4",
+                    "surface-bright": "#ffffff",
+                    "surface-variant": "#f4f4f4",
+                    "tertiary": "#198038",
+                    "surface-dim": "#e0e0e0",
+                    "secondary-fixed": "#e0e0e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans"],
+                    "display": ["IBM Plex Sans"],
+                    "body": ["IBM Plex Sans"],
+                    "label": ["IBM Plex Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar Suppression (Onboarding) - Following Shell Visibility & Relevance Policy -->
+<header class="flex justify-between items-center h-12 w-full px-6 z-50 border-b border-outline-variant bg-white">
+<div class="text-xl font-semibold tracking-tighter text-[#161616]">
+            Tradexa
+        </div>
+<div class="text-xs font-medium text-secondary">
+            Step 2 of 5
+        </div>
+</header>
+<main class="flex-grow flex items-center justify-center px-4 py-12">
+<div class="max-w-2xl w-full">
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-high h-1 mb-12">
+<div class="bg-tertiary h-1 w-[40%] transition-all duration-500"></div>
+</div>
+<!-- Card Container -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 md:p-12">
+<div class="mb-10 text-center">
+<h1 class="text-3xl font-light tracking-tight text-on-surface mb-2">Which markets do you trade?</h1>
+<p class="text-secondary text-sm">Select all that apply to customize your Tradexa AI experience.</p>
+</div>
+<!-- Market Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+<!-- Crypto: Selected State -->
+<button class="flex items-center p-4 border-2 border-tertiary bg-tertiary-container/20 text-left transition-all group">
+<div class="w-10 h-10 bg-tertiary flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">currency_bitcoin</span>
+</div>
+<div class="flex-grow">
+<div class="text-sm font-semibold text-on-surface">Crypto</div>
+<div class="text-[10px] text-secondary uppercase tracking-wider">Spot, Perpetual, DeFi</div>
+</div>
+<div class="text-tertiary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</button>
+<!-- Forex: Inactive State -->
+<button class="flex items-center p-4 border border-outline-variant bg-surface-container hover:bg-surface-container-high text-left transition-all group">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-on-surface-variant">payments</span>
+</div>
+<div class="flex-grow">
+<div class="text-sm font-semibold text-on-surface">Forex</div>
+<div class="text-[10px] text-secondary uppercase tracking-wider">Majors, Minors, Exotics</div>
+</div>
+<div class="w-6 h-6 border border-outline rounded-full flex items-center justify-center">
+</div>
+</button>
+<!-- Stocks: Selected State -->
+<button class="flex items-center p-4 border-2 border-tertiary bg-tertiary-container/20 text-left transition-all group">
+<div class="w-10 h-10 bg-tertiary flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">show_chart</span>
+</div>
+<div class="flex-grow">
+<div class="text-sm font-semibold text-on-surface">Stocks</div>
+<div class="text-[10px] text-secondary uppercase tracking-wider">Equities, ETFs, ADRs</div>
+</div>
+<div class="text-tertiary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</button>
+<!-- Futures: Inactive State -->
+<button class="flex items-center p-4 border border-outline-variant bg-surface-container hover:bg-surface-container-high text-left transition-all group">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-on-surface-variant">contract</span>
+</div>
+<div class="flex-grow">
+<div class="text-sm font-semibold text-on-surface">Futures</div>
+<div class="text-[10px] text-secondary uppercase tracking-wider">Commodities, Energy, Rates</div>
+</div>
+<div class="w-6 h-6 border border-outline rounded-full flex items-center justify-center">
+</div>
+</button>
+<!-- Indices: Inactive State -->
+<button class="flex items-center p-4 border border-outline-variant bg-surface-container hover:bg-surface-container-high text-left transition-all group md:col-span-2">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-on-surface-variant">leaderboard</span>
+</div>
+<div class="flex-grow">
+<div class="text-sm font-semibold text-on-surface">Indices</div>
+<div class="text-[10px] text-secondary uppercase tracking-wider">S&amp;P 500, NASDAQ, DOW, DAX</div>
+</div>
+<div class="w-6 h-6 border border-outline rounded-full flex items-center justify-center">
+</div>
+</button>
+</div>
+<!-- Action Button -->
+<div class="flex flex-col space-y-4">
+<button class="w-full bg-tertiary text-white py-4 font-semibold text-sm tracking-wide hover:brightness-110 active:opacity-80 transition-all uppercase">
+                        Next
+                    </button>
+<button class="w-full text-secondary text-xs hover:text-on-surface transition-colors">
+                        Back to step 1
+                    </button>
+</div>
+</div>
+<!-- Footer Meta -->
+<p class="mt-8 text-center text-[10px] text-secondary uppercase tracking-[0.2em]">
+                Tradexa AI Pro OS © 2024 Secure Onboarding
+            </p>
+</div>
+</main>
+<!-- Decorative Graphic Column (Visual Anchoring) -->
+<div class="fixed right-0 top-0 h-full w-1/4 hidden lg:block bg-surface-container-low border-l border-outline-variant overflow-hidden opacity-50 pointer-events-none">
+<div class="relative w-full h-full flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary/10 to-transparent"></div>
+<img alt="Tradexa Visual Background" class="w-full h-full object-cover mix-blend-overlay grayscale" data-alt="A highly sophisticated and minimalist architectural view of a glass and steel trading floor interior. The lighting is cold and professional with soft teal glows reflecting off polished dark stone surfaces. Pristine white structural beams create a sense of order and systematic depth. The overall aesthetic is clean, high-contrast, and focused on technological advancement and professional data management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOU8Y_J_7rWPBrmyZzfkoKTCjmqoILyElZxJZ7OsWg2nWTrePiBB1Sl79zQVZfbED2JiXnC3ujFs6ubE2B-3-HrTTlMgTQhHgnxsGX0ZmX9AFKWJwj7FVVf3UKlgGlvroIkP4ZOhZkaIKdMWaLiefP_ujPBWq51yELYtoKTSf0iEjy3RRXk64ene52dTCzlOcFZek-IQG1HTyFctlMWiDgRqV1vIzMdrey2cfK5jkRm5soRGnzg_PA0rQAzU5IwoXX337yPFJUOw"/>
+</div>
+</div>
+</body></html>

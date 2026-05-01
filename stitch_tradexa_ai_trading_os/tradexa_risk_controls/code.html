@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa - Risk Controls Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#da1e28",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-container-low": "#f4f4f4",
+                        "surface-container": "#f4f4f4",
+                        "surface-dim": "#e0e0e0",
+                        "tertiary": "#198038",
+                        "on-primary-fixed-variant": "#0043ce",
+                        "secondary-container": "#e0e0e0",
+                        "on-primary-fixed": "#001d6c",
+                        "inverse-surface": "#393939",
+                        "secondary": "#6f6f6f",
+                        "primary": "#0f62fe",
+                        "on-surface-variant": "#525252",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#42be65",
+                        "on-surface": "#161616",
+                        "surface-bright": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-background": "#161616",
+                        "surface-container-high": "#e0e0e0",
+                        "background": "#ffffff",
+                        "on-primary-container": "#161616",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#e0e0e0",
+                        "inverse-on-surface": "#f4f4f4",
+                        "tertiary-fixed": "#a7f0ba",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#161616",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#044317",
+                        "on-tertiary-fixed": "#022d0d",
+                        "tertiary-container": "#a7f0ba",
+                        "surface": "#ffffff",
+                        "surface-variant": "#f4f4f4",
+                        "on-error-container": "#750e13",
+                        "on-secondary-container": "#525252",
+                        "error-container": "#fff1f1",
+                        "surface-tint": "#0f62fe",
+                        "outline": "#8d8d8d",
+                        "on-secondary-fixed-variant": "#525252",
+                        "primary-container": "#d0e2ff",
+                        "secondary-fixed": "#e0e0e0",
+                        "primary-fixed": "#d0e2ff",
+                        "primary-fixed-dim": "#78a9ff",
+                        "inverse-primary": "#78a9ff",
+                        "surface-container-highest": "#c6c6c6",
+                        "on-tertiary-container": "#044317"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["IBM Plex Sans"],
+                        "display": ["IBM Plex Sans"],
+                        "body": ["IBM Plex Sans"],
+                        "label": ["IBM Plex Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f4f4f4; }
+        ::-webkit-scrollbar-thumb { background: #c6c6c6; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-12 w-full px-4 z-50 bg-white dark:bg-[#161616] border-b border-[#e0e0e0] dark:border-[#393939] fixed top-0 font-['IBM_Plex_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-semibold tracking-tighter text-[#161616] dark:text-white">Tradexa</span>
+<nav class="hidden md:flex gap-6 items-center h-full">
+<a class="text-[#525252] dark:text-[#a8a8a8] hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors h-12 flex items-center px-2" href="#">Market</a>
+<a class="text-[#525252] dark:text-[#a8a8a8] hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors h-12 flex items-center px-2" href="#">Portfolio</a>
+<a class="text-[#0f62fe] dark:text-[#78a9ff] font-semibold border-b-2 border-[#0f62fe] h-12 flex items-center px-2" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden lg:block text-on-surface-variant">Balance: $42,500.24</span>
+<div class="flex gap-2">
+<button class="p-1.5 hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-1.5 hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance_wallet</span>
+</button>
+</div>
+<div class="w-8 h-8 bg-surface-container-high rounded-full overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A clean, professional close-up portrait of a corporate professional for a trading platform profile. The image has a soft-focus background of a modern glass-walled office with natural daylight filtering through. The person is dressed in business casual attire, conveying reliability and expertise. The overall aesthetic is high-end, bright, and strictly follows a modern light-mode design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRRKYk-c0S5fbn-SFq74w-snADpG78pfnknjkwHQjnJqkDRQwDCa16Gai_tGUsnKNXCYULt6P7G0fmmmMeukdiUJkZzqKXyIyKJ1YBJaYUu7ptPEBxP3NCdY_LT9dYJVvF6cEhDUcN5U3BVTMOGZHYXau2MgDXJzqJRzIcDFUFtXcfHksCSb7rzBwUv2as_krGOWYCV8tNmT0exYX8nkl1KqBCX6nip-SVZTLUhhD_bBg0pc2ONd6cYBvWPW9C6kW9welXcv_d7A"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-4 z-40 w-64 bg-[#f4f4f4] dark:bg-[#161616] border-r border-[#e0e0e0] dark:border-[#393939] mt-12 hidden md:flex font-['IBM_Plex_Sans'] text-xs font-medium">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">shield</span>
+</div>
+<div>
+<h2 class="font-bold text-[#161616] dark:text-white uppercase tracking-wider">Tradexa AI</h2>
+<p class="text-[10px] text-secondary">Pro OS</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e5e5e5] dark:hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e5e5e5] dark:hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+                Journal
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e5e5e5] dark:hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+                Trades
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e5e5e5] dark:hover:bg-[#262626] transition-all" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-[#262626] text-[#0f62fe] dark:text-[#78a9ff] border-l-4 border-[#0f62fe] transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-4 border-t border-[#e0e0e0] dark:border-[#393939] pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e5e5e5] dark:hover:bg-[#262626]" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-20 pb-12 px-4 md:px-8 max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="mb-10">
+<h1 class="text-3xl font-light text-on-surface mb-2">Risk Controls Settings</h1>
+<p class="text-on-surface-variant max-w-2xl">Configure your institutional-grade safety parameters. These settings are enforced by Tradexa AI to protect your capital from emotional volatility and market tail-risk.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Column 1: Core Risk Inputs (Bento Style) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Primary Limits Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Max Daily Loss -->
+<div class="bg-surface-container p-6 flex flex-col justify-between h-48 border-b-2 border-transparent hover:border-primary transition-all group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">trending_down</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">Hard Limit</span>
+</div>
+<h3 class="text-sm font-semibold mb-1">Max Daily Loss Limit</h3>
+<p class="text-xs text-on-surface-variant">Stop trading if daily losses exceed this USD amount.</p>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-bold">$</span>
+<input class="w-full bg-transparent border-0 border-b border-outline focus:ring-0 focus:border-primary text-2xl font-bold p-0" type="text" value="2,500.00"/>
+</div>
+</div>
+<!-- Max Weekly Drawdown -->
+<div class="bg-surface-container p-6 flex flex-col justify-between h-48 border-b-2 border-transparent hover:border-primary transition-all group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">percent</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">Performance</span>
+</div>
+<h3 class="text-sm font-semibold mb-1">Max Weekly Drawdown %</h3>
+<p class="text-xs text-on-surface-variant">Equity curve protection based on trailing week peak.</p>
+</div>
+<div class="flex items-end gap-2">
+<input class="w-20 bg-transparent border-0 border-b border-outline focus:ring-0 focus:border-primary text-2xl font-bold p-0 text-right" type="text" value="4.5"/>
+<span class="text-2xl font-bold">%</span>
+</div>
+</div>
+<!-- Max Trades Per Day -->
+<div class="bg-surface-container p-6 flex flex-col justify-between h-48 border-b-2 border-transparent hover:border-primary transition-all group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">numbers</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">Overtrading</span>
+</div>
+<h3 class="text-sm font-semibold mb-1">Max Trades Per Day</h3>
+<p class="text-xs text-on-surface-variant">Limits the number of executed tickets per session.</p>
+</div>
+<div class="flex items-end gap-2">
+<input class="w-full bg-transparent border-0 border-b border-outline focus:ring-0 focus:border-primary text-2xl font-bold p-0" type="text" value="12"/>
+</div>
+</div>
+<!-- Profit Target Cooling -->
+<div class="bg-surface-container p-6 flex flex-col justify-between h-48 border-b-2 border-transparent hover:border-primary transition-all group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary">workspace_premium</span>
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-widest">Greed Control</span>
+</div>
+<h3 class="text-sm font-semibold mb-1">Daily Profit Goal</h3>
+<p class="text-xs text-on-surface-variant">Lock gains when target reached (Optional).</p>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-bold">$</span>
+<input class="w-full bg-transparent border-0 border-b border-outline focus:ring-0 focus:border-primary text-2xl font-bold p-0" type="text" value="5,000.00"/>
+</div>
+</div>
+</section>
+<!-- Toggles Section -->
+<section class="bg-white border border-outline-variant p-8">
+<h3 class="text-lg font-semibold mb-6">Automation &amp; Guardrails</h3>
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<div>
+<h4 class="font-medium">Cooldown Toggle</h4>
+<p class="text-sm text-on-surface-variant">Force a 15-minute wait between consecutive losing trades.</p>
+</div>
+<button class="w-12 h-6 bg-primary rounded-full relative transition-colors">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</button>
+</div>
+<div class="border-t border-outline-variant pt-6 flex justify-between items-center">
+<div>
+<h4 class="font-medium">Automatic News Squelch</h4>
+<p class="text-sm text-on-surface-variant">Flatten all positions 5 minutes before High-Impact news events.</p>
+</div>
+<button class="w-12 h-6 bg-surface-container-highest rounded-full relative transition-colors">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</button>
+</div>
+<div class="border-t border-outline-variant pt-6 flex justify-between items-center">
+<div>
+<h4 class="font-medium">AI Trade Verification</h4>
+<p class="text-sm text-on-surface-variant">Require Tradexa AI to score trade setups before execution (&gt;70%).</p>
+</div>
+<button class="w-12 h-6 bg-primary rounded-full relative transition-colors">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Column 2: Emergency & Meta Information -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Emergency Controls -->
+<section class="bg-error-container p-6 border border-error border-opacity-20">
+<div class="flex items-center gap-2 mb-4 text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="text-sm font-bold uppercase tracking-tighter">Emergency Controls</h3>
+</div>
+<p class="text-xs text-on-error-container mb-6 leading-relaxed">
+                        These actions are immediate and cannot be reversed until the next market open. Use only in cases of technical failure or extreme emotional distress.
+                    </p>
+<div class="space-y-3">
+<button class="w-full h-12 bg-error text-white font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">block</span>
+                            Lock Trading Today
+                        </button>
+<button class="w-full h-12 border border-error text-error font-bold flex items-center justify-center gap-2 hover:bg-error hover:text-white transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+                            Panic Mode
+                        </button>
+</div>
+</section>
+<!-- Status Card -->
+<section class="bg-surface-container p-6">
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Risk Status</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<span class="text-sm">Current Day Loss</span>
+<span class="text-sm font-mono text-tertiary">+$1,420.00</span>
+</div>
+<div class="w-full bg-outline-variant h-1.5">
+<div class="bg-tertiary h-full w-0"></div>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-sm">Trades Remaining</span>
+<span class="text-sm font-mono">8 / 12</span>
+</div>
+<div class="w-full bg-outline-variant h-1.5">
+<div class="bg-primary h-full w-[66%]"></div>
+</div>
+</div>
+</section>
+<!-- Data Visual Support -->
+<div class="relative overflow-hidden aspect-video bg-surface-container-high border border-outline-variant">
+<img class="w-full h-full object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-700" data-alt="A sleek, high-contrast digital trading dashboard showing complex financial candlestick charts and risk volatility metrics. The scene is bathed in a cool, professional blue light that reflects off a clean glass surface. The interface is highly detailed, featuring thin data lines, percentage indicators, and a systematic grid layout. The overall mood is serious, analytical, and tailored for professional quantitative traders." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0aD7l_UgO8mnP04TbQ9Bfz05g1Zzx5dHVo_5L2KsLwHFAg9ABsDC3vdz3st0KfRtgBfHDGyo2c9aciMZQAMF-cnYIkk8KRlA7kjVy1SOY4bzqIPKU4QAhLOHmOe2DnPvPEwpZB9VgSynagXG5wBQeFtHcB0543JXHQf3mDM6AG9UWeNI23R1M7FrVveeXm44O03Nzs85aJVFYbwCywKp-CylpQqSl2x9vK4kCCaY12sSMIwY2PCa0nQ2BpNVwEjURuiOMD1RoQg"/>
+<div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-on-surface/20 to-transparent">
+<span class="text-[10px] font-bold text-white uppercase tracking-widest">System Visualization</span>
+<p class="text-[10px] text-white/80">Real-time risk perimeter monitoring active.</p>
+</div>
+</div>
+<div class="pt-6">
+<button class="w-full h-12 bg-primary text-white font-bold tracking-tight hover:opacity-90">Save All Risk Parameters</button>
+<button class="w-full h-12 text-secondary text-sm font-medium mt-2 hover:underline">Reset to Default Settings</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-[#161616] h-16 flex items-center justify-around z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="text-[10px]">Trades</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px]">Funds</span>
+</a>
+</nav>
+</body></html>

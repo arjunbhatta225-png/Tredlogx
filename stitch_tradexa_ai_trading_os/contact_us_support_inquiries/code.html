@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us | Tradexa</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#c6c6c6",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#161616",
+                    "outline-variant": "#e0e0e0",
+                    "on-background": "#161616",
+                    "primary": "#0f62fe",
+                    "tertiary": "#198038",
+                    "on-primary-fixed": "#001d6c",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f4f4f4",
+                    "error": "#da1e28",
+                    "secondary": "#6f6f6f",
+                    "primary-container": "#d0e2ff",
+                    "secondary-fixed": "#e0e0e0",
+                    "surface-container-high": "#e0e0e0",
+                    "secondary-container": "#e0e0e0",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#750e13",
+                    "tertiary-fixed-dim": "#42be65",
+                    "background": "#ffffff",
+                    "on-secondary-fixed-variant": "#525252",
+                    "primary-fixed": "#d0e2ff",
+                    "primary-fixed-dim": "#78a9ff",
+                    "on-tertiary-container": "#044317",
+                    "on-surface-variant": "#525252",
+                    "error-container": "#fff1f1",
+                    "inverse-on-surface": "#f4f4f4",
+                    "surface-tint": "#0f62fe",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#044317",
+                    "tertiary-fixed": "#a7f0ba",
+                    "surface-variant": "#f4f4f4",
+                    "surface-container": "#f4f4f4",
+                    "surface-bright": "#ffffff",
+                    "surface-dim": "#e0e0e0",
+                    "on-surface": "#161616",
+                    "surface": "#ffffff",
+                    "on-secondary-fixed": "#161616",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-tertiary-fixed": "#022d0d",
+                    "tertiary-container": "#a7f0ba",
+                    "inverse-primary": "#78a9ff",
+                    "on-primary-fixed-variant": "#0043ce",
+                    "outline": "#8d8d8d",
+                    "on-secondary-container": "#525252",
+                    "inverse-surface": "#393939"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans"],
+                    "display": ["IBM Plex Sans"],
+                    "body": ["IBM Plex Sans"],
+                    "label": ["IBM Plex Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-12 w-full px-4 z-50 bg-white dark:bg-[#161616] border-b border-[#e0e0e0] dark:border-[#393939] fixed top-0 left-0">
+<div class="flex items-center gap-6">
+<span class="text-xl font-semibold tracking-tighter text-[#161616] dark:text-white">Tradexa</span>
+<nav class="hidden md:flex gap-4">
+<a class="text-[#525252] dark:text-[#a8a8a8] font-['IBM_Plex_Sans'] text-sm tracking-tight hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors px-2 py-1" href="#">Dashboard</a>
+<a class="text-[#525252] dark:text-[#a8a8a8] font-['IBM_Plex_Sans'] text-sm tracking-tight hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors px-2 py-1" href="#">Journal</a>
+<a class="text-[#525252] dark:text-[#a8a8a8] font-['IBM_Plex_Sans'] text-sm tracking-tight hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors px-2 py-1" href="#">Trades</a>
+<a class="text-[#0f62fe] dark:text-[#78a9ff] font-semibold border-b-2 border-[#0f62fe] font-['IBM_Plex_Sans'] text-sm tracking-tight px-2 py-1" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:block text-[#525252] dark:text-[#a8a8a8] font-['IBM_Plex_Sans'] text-sm tracking-tight">Balance: $42,500.24</div>
+<div class="flex gap-2">
+<button class="material-symbols-outlined p-1 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors">notifications</button>
+<button class="material-symbols-outlined p-1 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors">account_balance_wallet</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="User Profile" data-alt="A professional close-up portrait of a corporate professional with a friendly expression. The person has short dark hair and is wearing a crisp white dress shirt. The background is a soft-focus office environment with neutral tones, reflecting a clean, modern, and trustworthy financial platform aesthetic. Lighting is bright and even." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFCFXPC3yXmXJIB36Icv_kQZRnehSCEi1zYFZpfdtF8kO1AxeEo8uGPYIkeuOlz8mbWHal4YNycB9jfQ-G_LoAtACFovwaF0BVmNGW8SbEHXkAKrNr6gpWOZdzO159_X8cLKLpdLCxludnGXDOSrN6LpdE_yAN-ryADrvaL8DsJGDXReIbyVifrSYbo5zYN2EGNd4Ovkel18k3ay0IjVzk7lk6zkUkRkqw8WWjHEm_o-CWyiH2N7Me7VgEpYfkuPx4ZpdpzXOnSw"/>
+</div>
+</div>
+</header>
+<main class="pt-12 min-h-screen">
+<!-- Hero Section -->
+<section class="relative h-[400px] flex items-center justify-center overflow-hidden bg-surface-container-low">
+<div class="absolute inset-0 opacity-20">
+<img class="w-full h-full object-cover" data-alt="An abstract background featuring smooth, flowing gradients in shades of IBM blue and soft greys. The composition is clean and minimalist, evoking a sense of technological sophistication and professional clarity. Subtle geometric textures are layered underneath to provide depth while maintaining a high-contrast, light-mode aesthetic suitable for a financial interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcyVojgyGBo2vVvotK4Q4FDEcmI9ATtgkPHH5wz6Fta4DQG_96ewpDxquvkK2VBPJXvVZrfzn8wiXsN1JWVU0rH0ngBZ8lFeWrlwI8wCiNr0RD7LxZXcfaqtIscgRh1TADdh62u5XUQrCTU-ufy3hzcHDs9KKCtDnZHsQsxLWoCG8UQFWykcVL-T7nMiTC8jZqN56wKwGYLT9Me06nzkobTLvG-AH1kV88MNljYJ5gOnGp4TeoUst7XsN6CFO7ePDdD4S5EADDKg"/>
+</div>
+<div class="relative z-10 text-center px-4 max-w-3xl">
+<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-on-surface mb-4">Get in Touch</h1>
+<p class="text-lg text-on-surface-variant font-light leading-relaxed">
+                    Have questions about our AI-driven trading tools? Our specialized support teams are standing by to ensure your Tradexa experience is seamless.
+                </p>
+</div>
+</section>
+<!-- Contact & Form Section -->
+<section class="max-w-7xl mx-auto px-4 py-20">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+<!-- Left: Info Column -->
+<div class="space-y-12">
+<div>
+<h2 class="text-2xl font-semibold mb-8 text-on-surface">Direct Contact</h2>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<div>
+<h4 class="font-medium text-sm text-on-surface-variant uppercase tracking-wider mb-1">Email Support</h4>
+<p class="text-lg text-on-surface">support@tradexa.ai</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<h4 class="font-medium text-sm text-on-surface-variant uppercase tracking-wider mb-1">Headquarters</h4>
+<p class="text-lg text-on-surface leading-snug">121 Strategy Way, Suite 400<br/>Financial District, NY 10004</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<div>
+<h4 class="font-medium text-sm text-on-surface-variant uppercase tracking-wider mb-1">Support Hours</h4>
+<p class="text-lg text-on-surface">24/7 Priority for Pro &amp; Elite<br/>Mon-Fri 09:00 - 18:00 EST for Basic</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Support Tiers -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-outline-variant">
+<div class="bg-surface-container p-6 border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary mb-2">workspace_premium</span>
+<h3 class="font-bold text-lg mb-2">Pro Priority</h3>
+<p class="text-sm text-on-surface-variant">Under 2-hour response time and dedicated Slack channel access for active traders.</p>
+</div>
+<div class="bg-surface-container-highest p-6 border-l-4 border-on-surface">
+<span class="material-symbols-outlined text-on-surface mb-2">bolt</span>
+<h3 class="font-bold text-lg mb-2">Elite Access</h3>
+<p class="text-sm text-on-surface-variant">Direct line to senior engineering and custom API integration consultations.</p>
+</div>
+</div>
+</div>
+<!-- Right: Glassmorphism Form -->
+<div class="relative">
+<!-- Decorative blur element -->
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-12 -left-12 w-48 h-48 bg-tertiary/10 rounded-full blur-3xl"></div>
+<div class="glass-card p-8 shadow-sm relative z-10">
+<form action="#" class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase">Name</label>
+<input class="bg-surface-container border-b border-outline focus:border-primary focus:ring-0 transition-all px-4 h-10 text-sm" placeholder="John Doe" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase">Email</label>
+<input class="bg-surface-container border-b border-outline focus:border-primary focus:ring-0 transition-all px-4 h-10 text-sm" placeholder="john@example.com" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase">Subject</label>
+<select class="bg-surface-container border-b border-outline focus:border-primary focus:ring-0 transition-all px-4 h-10 text-sm appearance-none">
+<option>Technical Support</option>
+<option>Billing Inquiry</option>
+<option>Partnership Request</option>
+<option>Other</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase">Message</label>
+<textarea class="bg-surface-container border-b border-outline focus:border-primary focus:ring-0 transition-all px-4 py-3 text-sm resize-none" placeholder="How can we help you?" rows="5"></textarea>
+</div>
+<button class="w-full bg-primary text-white font-semibold py-3 flex items-center justify-center gap-2 hover:opacity-90 transition-opacity" type="submit">
+<span>Send Inquiry</span>
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Map section (Decorative) -->
+<section class="h-96 w-full grayscale contrast-125 brightness-110">
+<img class="w-full h-full object-cover" data-alt="A high-altitude, top-down satellite view of a modern urban financial district with sharp architectural lines and a grid-based street layout. The image is processed in high-contrast black and white with subtle blue highlights to match the Tradexa brand identity. The overall aesthetic is professional, systematic, and global, representing the firm's reach in international markets." data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6f0sYzI-pOfC57aa0fIIEJRqbhQICpuCfFU7BeirNQC5nCNKiyXFv_11qvPpOFSOCAzxG7JGqf6Ufbcae6JyPwt5P_w8Z5gzkV_dCOIQumBUFjZI0i2uk8KSI1-Jt_UvgGwKUScp3TTKr0RLjFPlCtlyI3uURCTemr71TUL6eFquzDTFQDlnEdPqVc_L8DAjkYXXoczMN1H7aemw_on5X9fyqzxiMWGGJg64uw39IkutHDZG7Lnvc8R7-g6NzzyNmBM6nGxbxSA"/>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#161616] text-[#a8a8a8] pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-4">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-12">
+<div class="col-span-2">
+<span class="text-white text-xl font-bold tracking-tighter mb-4 block">Tradexa AI</span>
+<p class="text-sm max-w-xs mb-6">
+                        Empowering institutional and retail traders with predictive clarity through enterprise-grade artificial intelligence.
+                    </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined hover:text-white cursor-pointer">share</span>
+<span class="material-symbols-outlined hover:text-white cursor-pointer">public</span>
+<span class="material-symbols-outlined hover:text-white cursor-pointer">terminal</span>
+</div>
+</div>
+<div>
+<h5 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Platform</h5>
+<ul class="text-sm space-y-2">
+<li><a class="hover:text-white transition-colors" href="#">Features</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Pricing</a></li>
+<li><a class="hover:text-white transition-colors" href="#">API Docs</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Resources</h5>
+<ul class="text-sm space-y-2">
+<li><a class="hover:text-white transition-colors" href="#">Journal</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Market Analysis</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Tutorials</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Support</h5>
+<ul class="text-sm space-y-2">
+<li><a class="hover:text-white transition-colors" href="#">Help Center</a></li>
+<li><a class="text-white transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Status</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Legal</h5>
+<ul class="text-sm space-y-2">
+<li><a class="hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-[#393939] flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+<p>© 2024 Tradexa Intelligence Systems. All rights reserved.</p>
+<div class="flex gap-6">
+<span class="hover:text-white cursor-pointer">System Status: Optimal</span>
+<span class="hover:text-white cursor-pointer">v4.2.1-stable</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "secondary": "#6f6f6f",
+                        "on-tertiary-container": "#044317",
+                        "surface-variant": "#f4f4f4",
+                        "on-secondary-fixed-variant": "#525252",
+                        "outline": "#8d8d8d",
+                        "surface-bright": "#ffffff",
+                        "secondary-container": "#e0e0e0",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#ffffff",
+                        "on-background": "#161616",
+                        "on-surface-variant": "#525252",
+                        "surface-container-high": "#e0e0e0",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#a7f0ba",
+                        "on-error-container": "#750e13",
+                        "inverse-surface": "#393939",
+                        "background": "#ffffff",
+                        "inverse-primary": "#78a9ff",
+                        "on-primary-fixed-variant": "#0043ce",
+                        "surface-dim": "#e0e0e0",
+                        "primary-container": "#d0e2ff",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#e0e0e0",
+                        "primary-fixed": "#d0e2ff",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f4f4f4",
+                        "on-tertiary-fixed": "#022d0d",
+                        "on-tertiary-fixed-variant": "#044317",
+                        "on-primary-container": "#161616",
+                        "secondary-fixed": "#e0e0e0",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-container-low": "#f4f4f4",
+                        "on-primary-fixed": "#001d6c",
+                        "tertiary-fixed-dim": "#42be65",
+                        "tertiary-container": "#a7f0ba",
+                        "surface-container-highest": "#c6c6c6",
+                        "on-secondary-container": "#525252",
+                        "error": "#da1e28",
+                        "surface-tint": "#0f62fe",
+                        "tertiary": "#198038",
+                        "primary": "#0f62fe",
+                        "on-surface": "#161616",
+                        "surface-container": "#f4f4f4",
+                        "primary-fixed-dim": "#78a9ff",
+                        "error-container": "#fff1f1",
+                        "on-secondary-fixed": "#161616"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["IBM Plex Sans"],
+                        "display": ["IBM Plex Sans"],
+                        "body": ["IBM Plex Sans"],
+                        "label": ["IBM Plex Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e0e0e0; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex">
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-4 z-40 bg-[#f4f4f4] dark:bg-[#161616] border-r border-[#e0e0e0] dark:border-[#393939] w-64">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<div>
+<h1 class="font-bold text-[#161616] dark:text-white leading-none">Tradexa AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-secondary mt-1">Pro OS</p>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center px-3 py-2 bg-white dark:bg-[#262626] text-[#0f62fe] dark:text-[#78a9ff] border-l-4 border-[#0f62fe] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">auto_stories</span>
+                Journal
+            </a>
+<a class="flex items-center px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">swap_horiz</span>
+                Trades
+            </a>
+<a class="flex items-center px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">query_stats</span>
+                Analytics
+            </a>
+<a class="flex items-center px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">speed</span>
+                Performance
+            </a>
+</nav>
+<div class="px-3 pt-4 border-t border-[#e0e0e0] dark:border-[#393939] space-y-1">
+<a class="flex items-center px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">settings</span>
+                Settings
+            </a>
+<a class="flex items-center px-3 py-2 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">help</span>
+                Support
+            </a>
+</div>
+</aside>
+<div class="flex-1 ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-12 w-full px-6 z-50 bg-white dark:bg-[#161616] border-b border-[#e0e0e0] dark:border-[#393939] font-['IBM_Plex_Sans'] text-sm sticky top-0">
+<div class="flex items-center flex-1">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-secondary text-lg">search</span>
+<input class="w-full bg-surface-container border-none h-8 pl-9 text-xs focus:ring-1 focus:ring-primary" placeholder="Global system search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-secondary font-medium tracking-tight">Balance: $42,500.24</span>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined text-on-surface">account_balance_wallet</span>
+</button>
+<div class="w-7 h-7 bg-surface-container-highest overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a senior executive male with a focused and confident expression. He is wearing a charcoal gray suit and a crisp white shirt against a soft, out-of-focus office background with warm lighting. The image style is polished and high-end, utilizing a shallow depth of field to emphasize the subject while maintaining a clean, enterprise aesthetic consistent with a premium financial dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4_X4AJxVOnz_MglCxaxgIf6QzGvgpbw4VYyG1Lkd-y9oCjMOr8Y9ZhNH3Pdl_x0DTO4v9S1BwS-D3bVLdbdfX-x8L2kGbtmKYjUjgsgtptsjJo0_zfWbNG_hE_4-jYzvAMdlRFBe0QuGEYB24xwCP7KggjIjg1rAu70aGIDGy7TkRaDPI_vX4pedX8N9i71yMCONJjMBcbcX9--vW6I0132wYZQ5vFh7mh_d1rPbbkslJxsdka3WhoQEL9LTTYnulYprfBvcKmA"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="p-6 space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-semibold tracking-tight text-on-surface">Platform Overview</h2>
+<p class="text-sm text-secondary">Owner access: System-wide metrics and global configuration.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-primary text-white text-xs font-medium hover:opacity-90 transition-opacity">Export CSV</button>
+<button class="px-4 py-2 border border-outline text-on-surface text-xs font-medium hover:bg-surface-container transition-colors">Report Bug</button>
+</div>
+</div>
+<!-- Top KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container p-4 border-l-4 border-primary">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-wider">Total Users</p>
+<div class="flex justify-between items-end mt-2">
+<h3 class="text-2xl font-semibold">12,842</h3>
+<span class="text-tertiary text-xs flex items-center font-medium">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+                            14.2%
+                        </span>
+</div>
+</div>
+<div class="bg-surface-container p-4 border-l-4 border-primary">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-wider">MRR</p>
+<div class="flex justify-between items-end mt-2">
+<h3 class="text-2xl font-semibold">£28,080</h3>
+<span class="text-tertiary text-xs flex items-center font-medium">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+                            8.1%
+                        </span>
+</div>
+</div>
+<div class="bg-surface-container p-4 border-l-4 border-error">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-wider">Churn Rate</p>
+<div class="flex justify-between items-end mt-2">
+<h3 class="text-2xl font-semibold">2.1%</h3>
+<span class="text-error text-xs flex items-center font-medium">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+                            0.4%
+                        </span>
+</div>
+</div>
+<div class="bg-surface-container p-4 border-l-4 border-primary">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-wider">Active Trials</p>
+<div class="flex justify-between items-end mt-2">
+<h3 class="text-2xl font-semibold">412</h3>
+<span class="text-secondary text-xs flex items-center font-medium">
+                            - 2.5%
+                        </span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Charts Section -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Signup Growth (Line Chart) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container p-6">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-sm font-semibold text-on-surface">Signup growth (30d)</h4>
+<select class="bg-transparent border-none text-[10px] font-bold uppercase text-secondary py-0 focus:ring-0 cursor-pointer">
+<option>Last 30 Days</option>
+<option>Last 90 Days</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-1 pb-4 border-b border-outline-variant relative">
+<!-- Simulated Line Chart with Bar Visuals for Grid -->
+<div class="w-full h-full absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="border-t border-secondary w-full"></div>
+<div class="border-t border-secondary w-full"></div>
+<div class="border-t border-secondary w-full"></div>
+<div class="border-t border-secondary w-full"></div>
+</div>
+<!-- Bars acting as points in a dense line chart -->
+<div class="flex-1 bg-primary-container h-[40%]"></div>
+<div class="flex-1 bg-primary-container h-[45%]"></div>
+<div class="flex-1 bg-primary-container h-[38%]"></div>
+<div class="flex-1 bg-primary-container h-[55%]"></div>
+<div class="flex-1 bg-primary-container h-[60%]"></div>
+<div class="flex-1 bg-primary-container h-[58%]"></div>
+<div class="flex-1 bg-primary-container h-[70%]"></div>
+<div class="flex-1 bg-primary-container h-[75%]"></div>
+<div class="flex-1 bg-primary h-[82%] shadow-sm"></div>
+<div class="flex-1 bg-primary-container h-[80%]"></div>
+<div class="flex-1 bg-primary-container h-[85%]"></div>
+<div class="flex-1 bg-primary-container h-[92%]"></div>
+<div class="flex-1 bg-primary-container h-[88%]"></div>
+<div class="flex-1 bg-primary-container h-[95%]"></div>
+</div>
+<div class="flex justify-between mt-2 text-[10px] text-secondary font-medium">
+<span>01 MAY</span>
+<span>15 MAY</span>
+<span>30 MAY</span>
+</div>
+</div>
+<!-- Plan Distribution (Donut) -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container p-6 flex flex-col">
+<h4 class="text-sm font-semibold text-on-surface mb-6">Plan distribution</h4>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Simulated Donut Chart -->
+<div class="w-40 h-40 rounded-full border-[20px] border-surface-container-highest relative flex items-center justify-center">
+<div class="absolute inset-[-20px] rounded-full border-[20px] border-primary" style="clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 70%, 50% 50%);"></div>
+<div class="absolute inset-[-20px] rounded-full border-[20px] border-tertiary" style="clip-path: polygon(50% 50%, 50% 70%, 10% 100%, 0 50%, 50% 50%);"></div>
+<div class="text-center">
+<span class="block text-2xl font-bold">2.4k</span>
+<span class="text-[10px] text-secondary uppercase font-bold tracking-tighter">Paid Users</span>
+</div>
+</div>
+</div>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between items-center text-xs">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-primary"></div>
+<span class="text-on-surface">Pro</span>
+</div>
+<span class="font-semibold">62%</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-tertiary"></div>
+<span class="text-on-surface">Elite</span>
+</div>
+<span class="font-semibold">18%</span>
+</div>
+<div class="flex justify-between items-center text-xs text-secondary">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-surface-container-highest"></div>
+<span>Free</span>
+</div>
+<span class="font-semibold">20%</span>
+</div>
+</div>
+</div>
+<!-- Revenue Growth (Bar) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container p-6">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-sm font-semibold text-on-surface">Revenue growth</h4>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<div class="w-2 h-2 bg-primary"></div> New Rev
+                            </div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<div class="w-2 h-2 bg-primary-container"></div> Renewals
+                            </div>
+</div>
+</div>
+<div class="h-48 flex items-end gap-3 px-2">
+<div class="flex-1 flex flex-col gap-1 h-full justify-end">
+<div class="w-full bg-primary-container h-[20%]"></div>
+<div class="w-full bg-primary h-[30%]"></div>
+</div>
+<div class="flex-1 flex flex-col gap-1 h-full justify-end">
+<div class="w-full bg-primary-container h-[25%]"></div>
+<div class="w-full bg-primary h-[35%]"></div>
+</div>
+<div class="flex-1 flex flex-col gap-1 h-full justify-end">
+<div class="w-full bg-primary-container h-[22%]"></div>
+<div class="w-full bg-primary h-[40%]"></div>
+</div>
+<div class="flex-1 flex flex-col gap-1 h-full justify-end">
+<div class="w-full bg-primary-container h-[35%]"></div>
+<div class="w-full bg-primary h-[45%]"></div>
+</div>
+<div class="flex-1 flex flex-col gap-1 h-full justify-end">
+<div class="w-full bg-primary-container h-[40%]"></div>
+<div class="w-full bg-primary h-[50%]"></div>
+</div>
+<div class="flex-1 flex flex-col gap-1 h-full justify-end">
+<div class="w-full bg-primary-container h-[38%]"></div>
+<div class="w-full bg-primary h-[55%]"></div>
+</div>
+</div>
+</div>
+<!-- Feature Flags (Global Config) -->
+<div class="col-span-12 lg:col-span-4 bg-on-background text-white p-6 shadow-xl">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-lg">flag</span>
+<h4 class="text-sm font-semibold tracking-wide uppercase">Global Feature Flags</h4>
+</div>
+<p class="text-xs text-secondary-container mb-6 leading-relaxed">Toggle major features across the platform instance. Changes take effect immediately.</p>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-medium">AI Coach</p>
+<p class="text-[10px] text-secondary">Neural engine for trade analysis</p>
+</div>
+<button class="w-10 h-5 bg-primary relative flex items-center px-1">
+<div class="w-3 h-3 bg-white ml-auto"></div>
+</button>
+</div>
+<div class="flex items-center justify-between opacity-60">
+<div>
+<p class="text-sm font-medium">Broker Sync</p>
+<p class="text-[10px] text-secondary">Direct API integration layer</p>
+</div>
+<button class="w-10 h-5 bg-[#393939] relative flex items-center px-1">
+<div class="w-3 h-3 bg-white"></div>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-medium">Market Replay</p>
+<p class="text-[10px] text-secondary">Historical data playback</p>
+</div>
+<button class="w-10 h-5 bg-primary relative flex items-center px-1">
+<div class="w-3 h-3 bg-white ml-auto"></div>
+</button>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-secondary/30">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-tertiary rounded-full animate-pulse"></div>
+<span class="text-[10px] font-bold text-tertiary uppercase">System Status: Optimal</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent User Signups Table -->
+<div class="bg-surface-container shadow-sm">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+<h4 class="text-sm font-semibold text-on-surface">Recent user signups</h4>
+<button class="text-primary text-[10px] font-bold uppercase hover:underline">View All Users</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] font-bold text-secondary uppercase tracking-wider border-b border-outline-variant">
+<th class="px-6 py-3">User</th>
+<th class="px-6 py-3">Plan</th>
+<th class="px-6 py-3">Signup Date</th>
+<th class="px-6 py-3">Status</th>
+<th class="px-6 py-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-xs">
+<tr class="hover:bg-white transition-colors border-b border-outline-variant">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center font-bold">AM</div>
+<div>
+<p class="font-medium">Alex Morgan</p>
+<p class="text-[10px] text-secondary">alex.m@example.com</p>
+</div>
+</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-primary-container text-primary font-bold">ELITE</span></td>
+<td class="px-6 py-4 text-secondary">May 24, 2024, 14:22</td>
+<td class="px-6 py-4"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 bg-tertiary"></div> Active</span></td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-lg">more_horiz</span></button>
+</td>
+</tr>
+<tr class="bg-surface-variant/30 hover:bg-white transition-colors border-b border-outline-variant">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center font-bold">JW</div>
+<div>
+<p class="font-medium">James Wilson</p>
+<p class="text-[10px] text-secondary">j.wilson@fintech.co</p>
+</div>
+</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container font-bold">PRO</span></td>
+<td class="px-6 py-4 text-secondary">May 24, 2024, 11:05</td>
+<td class="px-6 py-4"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 bg-tertiary"></div> Active</span></td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-lg">more_horiz</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white transition-colors border-b border-outline-variant">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center font-bold">SK</div>
+<div>
+<p class="font-medium">Sarah Kincaid</p>
+<p class="text-[10px] text-secondary">skincaid@webmail.com</p>
+</div>
+</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-surface-container-highest text-secondary font-bold">FREE</span></td>
+<td class="px-6 py-4 text-secondary">May 23, 2024, 19:40</td>
+<td class="px-6 py-4"><span class="flex items-center gap-1.5 opacity-50"><div class="w-1.5 h-1.5 bg-secondary"></div> Pending</span></td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-lg">more_horiz</span></button>
+</td>
+</tr>
+<tr class="bg-surface-variant/30 hover:bg-white transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center font-bold">DR</div>
+<div>
+<p class="font-medium">David Rossi</p>
+<p class="text-[10px] text-secondary">rossi.trader@mail.com</p>
+</div>
+</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-primary-container text-primary font-bold">ELITE</span></td>
+<td class="px-6 py-4 text-secondary">May 23, 2024, 08:15</td>
+<td class="px-6 py-4"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 bg-error"></div> Suspended</span></td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-lg">more_horiz</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+</body></html>

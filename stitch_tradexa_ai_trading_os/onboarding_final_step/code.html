@@ -1,0 +1,200 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#a7f0ba",
+            "on-primary-fixed-variant": "#0043ce",
+            "surface-container-low": "#f4f4f4",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#161616",
+            "tertiary-fixed-dim": "#42be65",
+            "surface-container-highest": "#c6c6c6",
+            "primary-container": "#d0e2ff",
+            "inverse-primary": "#78a9ff",
+            "error-container": "#fff1f1",
+            "surface-container-high": "#e0e0e0",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d6c",
+            "on-error-container": "#750e13",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "outline": "#8d8d8d",
+            "on-secondary-container": "#525252",
+            "primary": "#0f62fe",
+            "on-secondary-fixed": "#161616",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#e0e0e0",
+            "on-background": "#161616",
+            "tertiary-container": "#a7f0ba",
+            "on-tertiary-fixed-variant": "#044317",
+            "on-tertiary-fixed": "#022d0d",
+            "background": "#ffffff",
+            "secondary-fixed-dim": "#c6c6c6",
+            "on-surface-variant": "#525252",
+            "primary-fixed-dim": "#78a9ff",
+            "surface": "#ffffff",
+            "primary-fixed": "#d0e2ff",
+            "inverse-on-surface": "#f4f4f4",
+            "inverse-surface": "#393939",
+            "surface-tint": "#0f62fe",
+            "on-tertiary-container": "#044317",
+            "secondary-container": "#e0e0e0",
+            "error": "#da1e28",
+            "secondary": "#6f6f6f",
+            "on-primary-container": "#161616",
+            "surface-container": "#f4f4f4",
+            "surface-bright": "#ffffff",
+            "surface-variant": "#f4f4f4",
+            "tertiary": "#198038",
+            "surface-dim": "#e0e0e0",
+            "secondary-fixed": "#e0e0e0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["IBM Plex Sans"],
+            "display": ["IBM Plex Sans"],
+            "body": ["IBM Plex Sans"],
+            "label": ["IBM Plex Sans"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'IBM Plex Sans', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center p-4">
+<!-- Header Branding (Hidden on desktop as per Shell suppression rules for transactional pages, but keeping a minimalist version for context) -->
+<header class="fixed top-0 left-0 w-full flex items-center h-12 px-6 border-b border-outline-variant bg-white z-50">
+<span class="text-xl font-bold tracking-tighter text-on-surface">Tradexa</span>
+</header>
+<!-- Main Canvas -->
+<main class="w-full max-w-xl flex flex-col gap-8">
+<!-- Progress Indicator Section -->
+<div class="w-full space-y-2">
+<div class="flex justify-between items-end">
+<h2 class="text-xs font-semibold uppercase tracking-wider text-secondary">Step 5 of 5</h2>
+<span class="text-xs font-bold text-tertiary">100% Complete</span>
+</div>
+<div class="h-1 w-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-tertiary w-full"></div>
+</div>
+</div>
+<!-- Onboarding Card -->
+<section class="bg-surface-container-lowest p-8 border border-outline-variant shadow-sm">
+<div class="mb-8">
+<h1 class="text-2xl font-semibold tracking-tight mb-2">Timezone &amp; Session</h1>
+<p class="text-sm text-secondary">Configure your local trading window and preferred market sessions to sync with Tradexa AI analytics.</p>
+</div>
+<form class="space-y-8" onsubmit="return false;">
+<!-- Timezone Selector -->
+<div class="space-y-3">
+<label class="text-xs font-semibold text-on-surface uppercase tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+            Your Local Timezone
+          </label>
+<div class="relative">
+<select class="w-full h-10 px-4 bg-surface-container text-sm border-b border-outline focus:border-primary focus:ring-0 transition-all appearance-none">
+<option value="UTC-5">(UTC-05:00) Eastern Time (US &amp; Canada)</option>
+<option value="UTC+0">(UTC+00:00) Dublin, London, Edinburgh</option>
+<option value="UTC+8">(UTC+08:00) Beijing, Hong Kong, Singapore</option>
+<option value="UTC+9">(UTC+09:00) Tokyo, Seoul</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-secondary">expand_more</span>
+</div>
+</div>
+<!-- Session Multi-select -->
+<div class="space-y-4">
+<label class="text-xs font-semibold text-on-surface uppercase tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">public</span>
+            Preferred Trading Sessions
+          </label>
+<div class="grid grid-cols-1 gap-3">
+<!-- Session Item: London -->
+<label class="group flex items-center justify-between p-4 bg-surface-container border border-transparent hover:border-outline-variant cursor-pointer transition-all">
+<div class="flex items-center gap-4">
+<input checked="" class="w-4 h-4 text-primary border-outline focus:ring-0" type="checkbox"/>
+<div>
+<p class="text-sm font-semibold">London Session</p>
+<p class="text-xs text-secondary">08:00 — 16:00 GMT</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary">euro</span>
+</label>
+<!-- Session Item: New York -->
+<label class="group flex items-center justify-between p-4 bg-surface-container border border-transparent hover:border-outline-variant cursor-pointer transition-all">
+<div class="flex items-center gap-4">
+<input checked="" class="w-4 h-4 text-primary border-outline focus:ring-0" type="checkbox"/>
+<div>
+<p class="text-sm font-semibold">New York Session</p>
+<p class="text-xs text-secondary">13:00 — 21:00 GMT</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary">attach_money</span>
+</label>
+<!-- Session Item: Asia -->
+<label class="group flex items-center justify-between p-4 bg-surface-container border border-transparent hover:border-outline-variant cursor-pointer transition-all">
+<div class="flex items-center gap-4">
+<input class="w-4 h-4 text-primary border-outline focus:ring-0" type="checkbox"/>
+<div>
+<p class="text-sm font-semibold">Asia Session</p>
+<p class="text-xs text-secondary">00:00 — 06:00 GMT</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary">currency_yen</span>
+</label>
+</div>
+</div>
+<!-- Success Message (Visible state) -->
+<div class="flex items-center gap-3 p-4 bg-tertiary-container border border-tertiary-fixed rounded-sm">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant" data-weight="fill">check_circle</span>
+<p class="text-sm font-medium text-on-tertiary-fixed-variant">Profile complete. Ready to trade.</p>
+</div>
+<!-- Actions -->
+<div class="pt-4 flex flex-col gap-3">
+<button class="w-full h-12 bg-tertiary text-on-tertiary font-semibold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.99] transition-all" type="submit">
+            Finish
+            <span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="w-full h-12 border border-outline-variant text-secondary text-sm font-medium hover:bg-surface-container transition-all" type="button">
+            Back to previous step
+          </button>
+</div>
+</form>
+</section>
+<!-- Visual Anchor / Decorative -->
+<div class="grid grid-cols-3 gap-4 opacity-40 grayscale group-hover:grayscale-0 transition-all duration-700">
+<div class="h-24 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional high-contrast stock market candlestick chart displayed on a clean white background, reflecting a modern light-mode interface aesthetic. The chart features precise IBM Blue and deep gray indicators, embodying systematic productivity and enterprise-level financial analysis. The lighting is bright and even, highlighting the sharp, mathematical precision of the data visualization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE7pGPAJMcFBovn2w-n_MH4TKXkSCLuvN2Jn24nMe9hxGCqikEp8mer8WxZ0ukkxteuBjghXQGTSURfv0AjtZBf_B-9K3z520V6ruuRCMjdGWMcfPQ8KyE7fOwETWoHOO8RC52y1DutNrvvEM0hXqvrfk8rrP2MDjoAzTEWrbdhiSIVnyXTNPnksWalDBjgbEPpyMY1huoQe3beFsCCeYVzmZZ9qalJludF5ceVaP8k8itwa1ULk_n8V-S4s61ZNo3u63roD3tAA"/>
+</div>
+<div class="h-24 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A detailed digital dashboard showing intricate data analytics and performance metrics for institutional trading. The UI design follows a strict 8px grid system with a primary color of IBM Blue and a background of pure white, creating a sense of clarity and focus. The atmosphere is sophisticated and technologically advanced, suitable for a professional OS interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfzrOLrFS_Tv1IyX5h6djfmvDM10GC3F6tWssS8V5euCf9H53HJ1kOE6IDm8n5YqHOGhEIhnse4ojNKlDcpjDJfmDwaQtiB31qP8GXFxqc1MJwFvB9LZthHfu8xaSsCgYg0zEE7TOndJtOc__QErZD_rXPgoL2mt6h2NaJ5d8HJ7OIQp0m__SKGk6piJS5Etzagx-mG9E47nTv09OFlDdEYix5MuMIC8hF5lzYtY97ttdAgcsLB-cv0FUOlpzelpViKdG3D9FQtw"/>
+</div>
+<div class="h-24 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="An abstract visualization of global connectivity and financial networks represented by clean, geometric lines on a minimalist light-gray background. The palette uses IBM Blue accents to denote active data flows within a global trading ecosystem. The visual style is enterprise-ready, conveying security, stability, and high-performance financial technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh0GpXaCP8olfLIKKKsjngZ__9Y7cC9im4xTZ4_ZYgM4tlHjuakhCZREDsbpWEXmDaCO9CfGo44XXiaAirwS1fcXKSjA_R-IPovrfNKZxLF932Z86HL5mVgnKXa0HGsLBa7P9oCYtAe5-9GBqojjDjAYT-2lqAiUZNZfodmXTntOrJAg_bIEJQdCeKt-d_TDaGJGeGvhBRfWP7VIep_MDMhsrPTJQOx-2JII7FYWCWnJlr6VVjtYKLCa92qXTvUufRENSse7QC8w"/>
+</div>
+</div>
+</main>
+<!-- Footer Info -->
+<footer class="fixed bottom-6 text-center">
+<p class="text-[10px] text-outline uppercase tracking-[0.2em] font-semibold">Security Level: Enterprise Grade / AES-256 Enabled</p>
+</footer>
+</body></html>

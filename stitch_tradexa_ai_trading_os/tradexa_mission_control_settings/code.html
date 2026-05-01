@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa - Mission Control</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error": "#da1e28",
+                "secondary-fixed-dim": "#c6c6c6",
+                "surface-container-low": "#f4f4f4",
+                "surface-container": "#f4f4f4",
+                "surface-dim": "#e0e0e0",
+                "tertiary": "#198038",
+                "on-primary-fixed-variant": "#0043ce",
+                "secondary-container": "#e0e0e0",
+                "on-primary-fixed": "#001d6c",
+                "inverse-surface": "#393939",
+                "secondary": "#6f6f6f",
+                "primary": "#0f62fe",
+                "on-surface-variant": "#525252",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#42be65",
+                "on-surface": "#161616",
+                "surface-bright": "#ffffff",
+                "on-primary": "#ffffff",
+                "on-background": "#161616",
+                "surface-container-high": "#e0e0e0",
+                "background": "#ffffff",
+                "on-primary-container": "#161616",
+                "surface-container-lowest": "#ffffff",
+                "outline-variant": "#e0e0e0",
+                "inverse-on-surface": "#f4f4f4",
+                "tertiary-fixed": "#a7f0ba",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed": "#161616",
+                "on-error": "#ffffff",
+                "on-tertiary-fixed-variant": "#044317",
+                "on-tertiary-fixed": "#022d0d",
+                "tertiary-container": "#a7f0ba",
+                "surface": "#ffffff",
+                "surface-variant": "#f4f4f4",
+                "on-error-container": "#750e13",
+                "on-secondary-container": "#525252",
+                "error-container": "#fff1f1",
+                "surface-tint": "#0f62fe",
+                "outline": "#8d8d8d",
+                "on-secondary-fixed-variant": "#525252",
+                "primary-container": "#d0e2ff",
+                "secondary-fixed": "#e0e0e0",
+                "primary-fixed": "#d0e2ff",
+                "primary-fixed-dim": "#78a9ff",
+                "inverse-primary": "#78a9ff",
+                "surface-container-highest": "#c6c6c6",
+                "on-tertiary-container": "#044317"
+            },
+            "borderRadius": {
+                "DEFAULT": "0rem",
+                "lg": "0.125rem",
+                "xl": "0.25rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["IBM Plex Sans"],
+                "display": ["IBM Plex Sans"],
+                "body": ["IBM Plex Sans"],
+                "label": ["IBM Plex Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            font-size: 20px;
+        }
+        .sidebar-active {
+            @apply bg-white text-primary border-l-4 border-primary font-semibold;
+        }
+        /* Custom scroll behavior */
+        html { scroll-behavior: smooth; }
+        input[type="range"] { height: 2px; }
+        .card-dense { @apply bg-white border border-outline-variant p-5; }
+    </style>
+</head>
+<body class="bg-[#f4f4f4] text-on-background antialiased text-sm">
+<!-- Sticky Save Bar (Visible when edits made) -->
+<div class="fixed bottom-0 left-64 right-0 bg-inverse-surface text-inverse-on-surface py-3 px-8 z-[60] flex items-center justify-between transform translate-y-full transition-transform duration-300" id="save-bar">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">info</span>
+<span class="text-xs font-medium">You have unsaved changes in Mission Control.</span>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 text-xs hover:bg-white/10 transition-colors">Discard</button>
+<button class="bg-primary px-6 py-2 text-xs font-bold text-white hover:bg-primary/90">Save Changes</button>
+</div>
+</div>
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-12 w-full px-4 z-50 fixed top-0 border-b border-[#e0e0e0] bg-white text-xs tracking-tight">
+<div class="flex items-center gap-6">
+<span class="text-lg font-bold tracking-tighter text-[#161616]">Tradexa</span>
+<div class="hidden md:flex items-center gap-4 border-l border-outline-variant pl-6">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary !text-lg">search</span>
+<input class="bg-[#f4f4f4] border-none text-[11px] py-1.5 pl-9 pr-4 w-64 focus:ring-1 focus:ring-primary" placeholder="Search settings (Ctrl + K)" type="text"/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden sm:block text-secondary text-[10px] font-medium uppercase tracking-wider">Balance: $42,500.24</span>
+<div class="flex items-center gap-1 border-l border-outline-variant pl-4">
+<button class="p-2 hover:bg-[#f4f4f4]"><span class="material-symbols-outlined">notifications</span></button>
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Sidebar Nav -->
+<aside class="flex flex-col fixed left-0 top-0 h-full z-40 bg-[#f4f4f4] border-r border-[#e0e0e0] w-64 pt-12 overflow-y-auto">
+<div class="px-6 py-4 flex items-center gap-2 border-b border-outline-variant bg-white">
+<span class="material-symbols-outlined text-primary">settings_applications</span>
+<h2 class="font-bold text-[#161616] text-[11px] uppercase tracking-[0.2em]">Mission Control</h2>
+</div>
+<nav class="flex-1 py-4 space-y-px">
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors sidebar-active" href="#profile">
+<span class="text-[11px] font-medium uppercase tracking-wider">01. Profile</span>
+<span class="material-symbols-outlined !text-sm">person</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#trading">
+<span class="text-[11px] font-medium uppercase tracking-wider">02. Trading</span>
+<span class="material-symbols-outlined !text-sm">candlestick_chart</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#risk">
+<span class="text-[11px] font-medium uppercase tracking-wider text-error">03. Risk Controls</span>
+<span class="material-symbols-outlined !text-sm text-error">gavel</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#security">
+<span class="text-[11px] font-medium uppercase tracking-wider">04. Security</span>
+<span class="material-symbols-outlined !text-sm">security</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#billing">
+<span class="text-[11px] font-medium uppercase tracking-wider">05. Billing</span>
+<span class="material-symbols-outlined !text-sm">payments</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#notifications">
+<span class="text-[11px] font-medium uppercase tracking-wider">06. Notifications</span>
+<span class="material-symbols-outlined !text-sm">notifications_active</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#integrations">
+<span class="text-[11px] font-medium uppercase tracking-wider">07. Integrations</span>
+<span class="material-symbols-outlined !text-sm">api</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#privacy">
+<span class="text-[11px] font-medium uppercase tracking-wider">08. Data &amp; Privacy</span>
+<span class="material-symbols-outlined !text-sm">shield</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#emergency">
+<span class="text-[11px] font-medium uppercase tracking-wider text-error">09. Emergency</span>
+<span class="material-symbols-outlined !text-sm text-error">potted_plant</span>
+</a>
+<a class="flex items-center justify-between px-6 py-2.5 text-on-surface-variant hover:bg-surface-container transition-colors" href="#admin">
+<span class="text-[11px] font-medium uppercase tracking-wider">10. Admin</span>
+<span class="material-symbols-outlined !text-sm">admin_panel_settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 pt-12 min-h-screen">
+<div class="max-w-5xl mx-auto p-12 space-y-16">
+<!-- SECTION 1: PROFILE -->
+<section class="scroll-mt-24" id="profile">
+<div class="mb-6 flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Profile Information</h2>
+<p class="text-xs text-secondary mt-1">Update your personal identification and regional settings.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-xs border border-outline hover:bg-white">Reset Profile</button>
+<button class="bg-primary text-white px-6 py-2 text-xs font-bold hover:bg-primary/90" onclick="document.getElementById('save-bar').classList.remove('translate-y-full')">Save Changes</button>
+</div>
+</div>
+<div class="card-dense space-y-8">
+<div class="flex items-center gap-8">
+<div class="relative w-24 h-24 bg-surface-container-high group overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwdpWEWNobkadPvdOnwUtm5rPb0J6aiPHkd74k8z88QtAKdti9E9bjdoLLtvxaVGIem5uwE6iZY1KAlJRPsdmCgUyVKRqOs7Dg12mEgRh4YNscsIQ3gCs4GJDwGJ60CddgOzBEGFuvwsRXWUgVCgZhbD_XgXzeJ1t2c41ln90EGLpr6ZCwT8Tsyukft3dOvpIxojFX2vKWW4rlYmGaYip_TSXLsDDBSItSkGi4iXxHCdaxwfFpVSwl9L6vJ-oDlXjSDTuaI5xyiA"/>
+<button class="absolute inset-0 bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-bold uppercase tracking-wider text-secondary">Profile Photo</p>
+<p class="text-[10px] text-secondary opacity-70">JPG, GIF or PNG. Max size of 800K.</p>
+<div class="flex gap-4 mt-2">
+<button class="text-xs text-primary font-semibold hover:underline">Change image</button>
+<button class="text-xs text-error font-semibold hover:underline">Remove</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-6">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Full Name</label>
+<input class="w-full bg-[#f4f4f4] border-none text-xs p-3 focus:ring-1 focus:ring-primary" type="text" value="Alexander Sterling"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Username</label>
+<input class="w-full bg-[#f4f4f4] border-none text-xs p-3 focus:ring-1 focus:ring-primary" type="text" value="asterling_pro"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Email Address</label>
+<input class="w-full bg-[#f4f4f4] border-none text-xs p-3 focus:ring-1 focus:ring-primary" type="email" value="alex.sterling@tradexa.ai"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Country</label>
+<select class="w-full bg-[#f4f4f4] border-none text-xs p-3 focus:ring-1 focus:ring-primary appearance-none">
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Singapore</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Timezone</label>
+<select class="w-full bg-[#f4f4f4] border-none text-xs p-3 focus:ring-1 focus:ring-primary appearance-none">
+<option>(GMT-05:00) Eastern Time</option>
+<option>(GMT+00:00) London</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Currency</label>
+<select class="w-full bg-[#f4f4f4] border-none text-xs p-3 focus:ring-1 focus:ring-primary appearance-none">
+<option>USD ($)</option>
+<option>EUR (€)</option>
+</select>
+</div>
+<div class="space-y-1.5 col-span-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Language</label>
+<select class="w-full bg-[#f4f4f4] border-none text-xs p-3 focus:ring-1 focus:ring-primary appearance-none">
+<option>English (US)</option>
+<option>Spanish</option>
+<option>German</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: TRADING PREFERENCES -->
+<section class="scroll-mt-24" id="trading">
+<div class="mb-6 flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Trading Preferences</h2>
+<p class="text-xs text-secondary mt-1">Configure your default terminal behavior and strategy triggers.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-xs border border-outline hover:bg-white">Restore Defaults</button>
+<button class="bg-primary text-white px-6 py-2 text-xs font-bold hover:bg-primary/90">Save Preferences</button>
+</div>
+</div>
+<div class="card-dense grid grid-cols-2 gap-8">
+<div class="space-y-6 border-r border-outline-variant pr-8">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Primary Market</label>
+<select class="w-full bg-[#f4f4f4] border-none text-xs p-3 appearance-none">
+<option>Forex Majors</option>
+<option>Crypto / BTC-ETH</option>
+<option>Indices (US30/NAS100)</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Trading Strategy</label>
+<select class="w-full bg-[#f4f4f4] border-none text-xs p-3 appearance-none">
+<option>Mean Reversion (Bollinger)</option>
+<option>Trend Following (EMA)</option>
+<option>Supply &amp; Demand Zones</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Default Timeframe</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 text-xs border border-primary text-primary font-bold">5M</button>
+<button class="flex-1 py-2 text-xs border border-outline hover:bg-surface-container">15M</button>
+<button class="flex-1 py-2 text-xs border border-outline hover:bg-surface-container">1H</button>
+<button class="flex-1 py-2 text-xs border border-outline hover:bg-surface-container">4H</button>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Max Leverage</label>
+<span class="text-xs font-bold text-primary">20x</span>
+</div>
+<input class="w-full accent-primary" max="100" min="1" type="range" value="20"/>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Risk Per Trade</label>
+<span class="text-xs font-bold text-primary">1.5%</span>
+</div>
+<input class="w-full accent-primary" max="5" min="0.1" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Daily Session Reminder</label>
+<input class="w-full bg-[#f4f4f4] border-none text-xs p-3" type="time" value="08:30"/>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: RISK CONTROLS -->
+<section class="scroll-mt-24" id="risk">
+<div class="mb-6 border-b border-error/30 pb-4 flex items-center justify-between">
+<div>
+<h2 class="text-xl font-bold text-error flex items-center gap-2">
+<span class="material-symbols-outlined !text-2xl">warning</span>
+                        Risk Controls (CRITICAL)
+                    </h2>
+<p class="text-xs text-secondary mt-1">Hard-coded protection mechanisms that cannot be bypassed during live sessions.</p>
+</div>
+</div>
+<div class="card-dense !bg-error-container/20 border-error/10 grid grid-cols-12 gap-8">
+<div class="col-span-8 space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold uppercase tracking-wider text-secondary">Max Daily Loss</label>
+<div class="flex items-center gap-2">
+<input class="w-full bg-white border border-outline-variant text-xs p-2.5" type="number" value="2.5"/>
+<span class="text-xs font-bold">%</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold uppercase tracking-wider text-secondary">Max Weekly Drawdown</label>
+<div class="flex items-center gap-2">
+<input class="w-full bg-white border border-outline-variant text-xs p-2.5" type="number" value="6.0"/>
+<span class="text-xs font-bold">%</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold uppercase tracking-wider text-secondary">Max Trades / Day</label>
+<input class="w-full bg-white border border-outline-variant text-xs p-2.5" type="number" value="5"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold uppercase tracking-wider text-secondary">Min Risk-Reward Ratio</label>
+<div class="flex items-center gap-2">
+<span class="text-xs">1 : </span>
+<input class="w-full bg-white border border-outline-variant text-xs p-2.5" type="number" value="2.0"/>
+</div>
+</div>
+</div>
+<div class="flex gap-8 pt-4 border-t border-outline-variant">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="w-4 h-4 text-error rounded-none" type="checkbox"/>
+<span class="text-xs font-medium">Automatic Cooldown (30m)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="w-4 h-4 text-error rounded-none" type="checkbox"/>
+<span class="text-xs font-medium">Mandatory Trade Checklist</span>
+</label>
+</div>
+</div>
+<div class="col-span-4 flex flex-col gap-2">
+<button class="w-full bg-error text-white font-bold py-3 text-[11px] tracking-wider uppercase hover:opacity-90">Lock Trading Today</button>
+<button class="w-full border border-error text-error font-bold py-3 text-[11px] tracking-wider uppercase hover:bg-error-container">Pause for 24 Hours</button>
+<button class="w-full bg-on-background text-white font-bold py-3 text-[11px] tracking-wider uppercase mt-auto">Enable Safe Mode</button>
+<button class="w-full text-secondary font-bold py-2 text-[10px] tracking-widest uppercase hover:underline">Reduce Risk by 50%</button>
+</div>
+</div>
+</section>
+<!-- SECTION 4: SECURITY -->
+<section class="scroll-mt-24" id="security">
+<div class="mb-6 flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Security &amp; Access</h2>
+<p class="text-xs text-secondary mt-1">Manage your keys, authentication, and active sessions.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-primary text-white px-6 py-2 text-xs font-bold">Enable 2FA Now</button>
+</div>
+</div>
+<div class="space-y-4">
+<div class="card-dense flex items-center justify-between">
+<div>
+<h4 class="font-bold">Password &amp; Authentication</h4>
+<p class="text-[11px] text-secondary">Last updated 4 months ago. Strong passwords are required.</p>
+</div>
+<button class="px-4 py-2 border border-outline text-xs font-bold">Force Password Reset</button>
+</div>
+<div class="card-dense">
+<h4 class="font-bold mb-4">Active Sessions</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between text-xs py-2 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">laptop</span>
+<div>
+<p class="font-bold">Chrome on Windows 11 — NYC, USA</p>
+<p class="text-[10px] text-secondary opacity-70">IP: 192.168.1.1 — Active now</p>
+</div>
+</div>
+<span class="text-tertiary font-bold tracking-widest">CURRENT</span>
+</div>
+<div class="flex items-center justify-between text-xs py-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">smartphone</span>
+<div>
+<p class="font-bold">Tradexa Mobile App — London, UK</p>
+<p class="text-[10px] text-secondary opacity-70">IP: 172.20.10.4 — 2 hours ago</p>
+</div>
+</div>
+<button class="text-error font-bold hover:underline">REVOKE</button>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 bg-inverse-surface text-white font-bold py-3 text-[10px] tracking-widest uppercase">Log Out All Devices</button>
+<button class="flex-1 border border-outline font-bold py-3 text-[10px] tracking-widest uppercase">Revoke All API Tokens</button>
+</div>
+</div>
+</section>
+<!-- SECTION 5: BILLING -->
+<section class="scroll-mt-24" id="billing">
+<div class="mb-6 flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Billing &amp; Subscription</h2>
+<p class="text-xs text-secondary mt-1">Manage your plan, invoices, and payment methods.</p>
+</div>
+<button class="text-xs text-primary font-bold hover:underline">Download Invoices</button>
+</div>
+<div class="grid grid-cols-3 gap-6">
+<div class="card-dense col-span-2">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[9px] font-bold uppercase tracking-widest">Active Plan</span>
+<h3 class="text-2xl font-bold mt-1">Tradexa Pro OS</h3>
+<p class="text-xs text-secondary">$149.00 billed monthly</p>
+</div>
+<button class="bg-primary text-white px-6 py-2 text-xs font-bold">Upgrade Plan</button>
+</div>
+<div class="flex items-center gap-8 py-4 border-t border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">credit_card</span>
+<span class="text-xs font-medium">VISA •••• 4242</span>
+</div>
+<div class="text-xs text-secondary">Next bill: Dec 12, 2024</div>
+<div class="ml-auto">
+<button class="text-xs font-bold text-primary hover:underline">Update Payment</button>
+</div>
+</div>
+</div>
+<div class="card-dense flex flex-col justify-between">
+<div>
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-secondary mb-3">Subscription Controls</h4>
+<div class="space-y-1">
+<label class="flex items-center gap-2 text-xs cursor-pointer">
+<input checked="" class="rounded-none text-primary" type="checkbox"/>
+                                Auto-renew enabled
+                            </label>
+</div>
+</div>
+<div class="space-y-2">
+<button class="w-full border border-outline py-2 text-xs font-bold hover:bg-surface-container">Pause Subscription</button>
+<button class="w-full text-error text-[10px] font-bold tracking-widest uppercase hover:underline">Cancel Subscription</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: NOTIFICATIONS -->
+<section class="scroll-mt-24" id="notifications">
+<div class="mb-6 flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Notification Center</h2>
+<p class="text-xs text-secondary mt-1">Customize how and when Tradexa reaches out to you.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline text-xs font-bold">Test Notification</button>
+<button class="px-4 py-2 bg-on-background text-white text-xs font-bold">Mute All (24h)</button>
+</div>
+</div>
+<div class="card-dense divide-y divide-outline-variant">
+<div class="flex items-center justify-between py-4 first:pt-0">
+<div>
+<p class="font-bold">Trade Session Reminders</p>
+<p class="text-[11px] text-secondary">Get notified 15 minutes before your trading window opens.</p>
+</div>
+<input checked="" class="w-10 h-5 appearance-none bg-surface-container-highest rounded-full relative cursor-pointer checked:bg-primary after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-all checked:after:translate-x-5" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between py-4">
+<div>
+<p class="font-bold">Daily AI Performance Report</p>
+<p class="text-[11px] text-secondary">Summary of your trades, equity curve, and behavioral insights.</p>
+</div>
+<input checked="" class="w-10 h-5 appearance-none bg-surface-container-highest rounded-full relative cursor-pointer checked:bg-primary after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-all checked:after:translate-x-5" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between py-4">
+<div>
+<p class="font-bold text-error">Loss Streak Alert</p>
+<p class="text-[11px] text-secondary">Emergency alerts when 3 consecutive losses are detected.</p>
+</div>
+<input checked="" class="w-10 h-5 appearance-none bg-surface-container-highest rounded-full relative cursor-pointer checked:bg-primary after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-all checked:after:translate-x-5" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between py-4 last:pb-0">
+<div>
+<p class="font-bold">Security &amp; Account</p>
+<p class="text-[11px] text-secondary">Login attempts, billing issues, and critical system updates.</p>
+</div>
+<input checked="" class="w-10 h-5 appearance-none bg-surface-container-highest rounded-full relative cursor-pointer checked:bg-primary after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-all checked:after:translate-x-5" type="checkbox"/>
+</div>
+</div>
+</section>
+<!-- SECTION 7: INTEGRATIONS -->
+<section class="scroll-mt-24" id="integrations">
+<div class="mb-6 flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Integrations &amp; API</h2>
+<p class="text-xs text-secondary mt-1">Connect your brokers and third-party analysis tools.</p>
+</div>
+<button class="text-xs text-error font-bold hover:underline">Disconnect All Brokers</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="card-dense flex items-center gap-4">
+<div class="w-10 h-10 bg-[#f4f4f4] flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+</div>
+<div class="flex-1">
+<p class="font-bold">Interactive Brokers</p>
+<p class="text-[10px] text-tertiary font-bold uppercase">Connected • Live</p>
+</div>
+<button class="text-[10px] font-bold text-secondary px-2 py-1 border border-outline hover:bg-surface-container">Settings</button>
+</div>
+<div class="card-dense flex items-center gap-4">
+<div class="w-10 h-10 bg-[#f4f4f4] flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-[#377CF6]">chat</span>
+</div>
+<div class="flex-1">
+<p class="font-bold">Discord Webhooks</p>
+<p class="text-[10px] text-secondary font-bold uppercase">Not configured</p>
+</div>
+<button class="text-[10px] font-bold text-primary px-2 py-1 border border-primary hover:bg-primary/5">Connect</button>
+</div>
+<div class="card-dense col-span-2 flex items-center justify-between">
+<div>
+<p class="font-bold">Tradexa Master API Key</p>
+<code class="text-[10px] bg-surface-container-high px-2 py-1 mt-1 block tracking-widest text-secondary">trdx_live_************************3a9f</code>
+</div>
+<button class="px-4 py-2 border border-outline text-xs font-bold hover:bg-white">Regenerate API Key</button>
+</div>
+</div>
+</section>
+<!-- SECTION 8: DATA & PRIVACY -->
+<section class="scroll-mt-24" id="privacy">
+<div class="mb-6 flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Data &amp; Privacy</h2>
+<p class="text-xs text-secondary mt-1">Exercise your rights over your trading history and personal data.</p>
+</div>
+</div>
+<div class="card-dense space-y-6">
+<div class="grid grid-cols-2 gap-12">
+<div class="space-y-4">
+<h4 class="text-[11px] font-bold uppercase tracking-widest text-secondary">Export Data</h4>
+<p class="text-xs leading-relaxed">Download a complete archive of your trade history, journals, and performance metrics in JSON or CSV format.</p>
+<button class="px-4 py-2 bg-on-background text-white text-xs font-bold">Request Download (.ZIP)</button>
+</div>
+<div class="space-y-4">
+<h4 class="text-[11px] font-bold uppercase tracking-widest text-secondary">Privacy Controls</h4>
+<div class="space-y-2">
+<label class="flex items-center gap-3 text-xs cursor-pointer">
+<input checked="" class="rounded-none" type="checkbox"/>
+                                Allow anonymous benchmarking
+                            </label>
+<label class="flex items-center gap-3 text-xs cursor-pointer">
+<input class="rounded-none" type="checkbox"/>
+                                Public portfolio visibility
+                            </label>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant flex gap-4">
+<button class="text-[10px] font-bold text-error px-4 py-2 border border-error hover:bg-error-container">Delete All Trade Data</button>
+<button class="text-[10px] font-bold text-error px-4 py-2 border border-error hover:bg-error-container">Anonymize Account</button>
+<button class="ml-auto text-[10px] font-bold text-white bg-error px-4 py-2 hover:opacity-90 uppercase tracking-widest">Delete Account Permanently</button>
+</div>
+</div>
+</section>
+<!-- SECTION 9: EMERGENCY CONTROLS -->
+<section class="scroll-mt-24" id="emergency">
+<div class="p-8 border-4 border-error bg-white space-y-8">
+<div class="flex items-center gap-4 text-error">
+<span class="material-symbols-outlined !text-4xl">emergency_home</span>
+<div>
+<h2 class="text-2xl font-black uppercase tracking-tighter">Emergency Hub</h2>
+<p class="text-xs font-medium">Critical intervention tools for extreme market conditions or personal headspace.</p>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-3">
+<button class="flex flex-col items-center gap-3 p-4 bg-error text-white hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined !text-2xl">dangerous</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Panic Mode</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 border-2 border-error text-error hover:bg-error-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">restart_alt</span>
+<span class="text-[9px] font-bold uppercase tracking-widest text-center">Account Recovery</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 border-2 border-error text-error hover:bg-error-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">trending_down</span>
+<span class="text-[9px] font-bold uppercase tracking-widest text-center">Losing Streak</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 border-2 border-on-background text-on-background hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">psychology_alt</span>
+<span class="text-[9px] font-bold uppercase tracking-widest text-center">Mental Reset</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 border-2 border-tertiary text-tertiary hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">beach_access</span>
+<span class="text-[9px] font-bold uppercase tracking-widest text-center">Vacation Mode</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION 10: ADMIN CONTROLS -->
+<section class="scroll-mt-24" id="admin">
+<div class="mb-6 flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-xl font-bold text-secondary">Admin Controls (Owner Only)</h2>
+<p class="text-xs text-secondary mt-1">Superuser privileges for platform-level management.</p>
+</div>
+</div>
+<div class="card-dense bg-surface-container border-dashed grid grid-cols-2 gap-8">
+<div class="space-y-4">
+<h4 class="text-[11px] font-bold uppercase tracking-widest text-on-surface">Platform Health</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-white border border-outline-variant">
+<p class="text-[10px] text-secondary uppercase">Revenue (MTD)</p>
+<p class="text-lg font-bold text-tertiary">$842.2k</p>
+</div>
+<div class="p-3 bg-white border border-outline-variant">
+<p class="text-[10px] text-secondary uppercase">Open Tickets</p>
+<p class="text-lg font-bold">12</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 text-[10px] font-bold bg-error text-white uppercase tracking-widest">Freeze User Account</button>
+<button class="flex-1 py-2 text-[10px] font-bold bg-inverse-surface text-white uppercase tracking-widest">Disable Feature Globally</button>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="text-[11px] font-bold uppercase tracking-widest text-on-surface">Access Management</h4>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-2 bg-white text-xs">
+<span>Manage Global Users</span>
+<span class="material-symbols-outlined !text-sm">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-white text-xs">
+<span>Feature Flag Control Panel</span>
+<span class="material-symbols-outlined !text-sm">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-white text-xs">
+<span>Process Pending Refunds</span>
+<span class="material-symbols-outlined !text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="pt-8 border-t border-outline-variant flex justify-between items-center text-[10px] text-secondary uppercase tracking-[0.2em] font-medium opacity-50">
+<span>© 2024 TRADEXA AI SYSTEMS</span>
+<div class="flex gap-6">
+<a class="hover:text-primary" href="#">Terms</a>
+<a class="hover:text-primary" href="#">Privacy</a>
+<a class="hover:text-primary" href="#">Status</a>
+</div>
+</footer>
+</div>
+</main>
+<script>
+    // Simple scroll spy for sidebar
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('aside nav a');
+
+    window.onscroll = () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 150) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('sidebar-active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('sidebar-active');
+            }
+        });
+    };
+</script>
+</body></html>

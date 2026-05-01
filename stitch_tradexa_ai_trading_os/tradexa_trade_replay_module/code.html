@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa AI - Professional Trade Replay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-tertiary": "#ffffff",
+                  "on-primary-fixed-variant": "#0043ce",
+                  "on-tertiary-container": "#044317",
+                  "on-error": "#ffffff",
+                  "surface-container-low": "#f4f4f4",
+                  "surface-container-high": "#e0e0e0",
+                  "primary-fixed-dim": "#78a9ff",
+                  "error": "#da1e28",
+                  "surface-container-highest": "#c6c6c6",
+                  "surface-container": "#f4f4f4",
+                  "tertiary": "#198038",
+                  "tertiary-fixed": "#a7f0ba",
+                  "primary": "#0f62fe",
+                  "secondary-fixed": "#e0e0e0",
+                  "on-error-container": "#750e13",
+                  "primary-container": "#d0e2ff",
+                  "secondary-container": "#e0e0e0",
+                  "background": "#ffffff",
+                  "surface-dim": "#e0e0e0",
+                  "outline": "#8d8d8d",
+                  "inverse-on-surface": "#f4f4f4",
+                  "on-secondary-container": "#525252",
+                  "secondary-fixed-dim": "#c6c6c6",
+                  "on-primary-container": "#161616",
+                  "on-secondary-fixed-variant": "#525252",
+                  "on-primary": "#ffffff",
+                  "error-container": "#fff1f1",
+                  "on-secondary-fixed": "#161616",
+                  "inverse-primary": "#78a9ff",
+                  "on-surface-variant": "#525252",
+                  "surface-tint": "#0f62fe",
+                  "secondary": "#6f6f6f",
+                  "on-secondary": "#ffffff",
+                  "surface-container-lowest": "#ffffff",
+                  "inverse-surface": "#393939",
+                  "on-tertiary-fixed": "#022d0d",
+                  "on-surface": "#161616",
+                  "surface-variant": "#f4f4f4",
+                  "tertiary-fixed-dim": "#42be65",
+                  "tertiary-container": "#a7f0ba",
+                  "primary-fixed": "#d0e2ff",
+                  "surface": "#ffffff",
+                  "on-tertiary-fixed-variant": "#044317",
+                  "on-background": "#161616",
+                  "on-primary-fixed": "#001d6c",
+                  "surface-bright": "#ffffff",
+                  "outline-variant": "#e0e0e0"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "fontFamily": {
+                  "headline": ["IBM Plex Sans"],
+                  "display": ["IBM Plex Sans"],
+                  "body": ["IBM Plex Sans"],
+                  "label": ["IBM Plex Sans"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'IBM Plex Sans', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .candlestick-green { fill: #198038; }
+    .candlestick-red { fill: #da1e28; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar (Shared Component) -->
+<nav class="flex justify-between items-center h-12 w-full px-4 z-50 fixed top-0 bg-white border-b border-[#e0e0e0] font-['IBM_Plex_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-6">
+<span class="text-xl font-semibold tracking-tighter text-[#161616]">Tradexa</span>
+<div class="flex gap-4">
+<a class="text-[#0f62fe] font-semibold border-b-2 border-[#0f62fe] h-12 flex items-center px-1" href="#">Market Replay</a>
+<a class="text-[#525252] hover:bg-[#f4f4f4] transition-colors h-12 flex items-center px-1" href="#">Strategy Lab</a>
+<a class="text-[#525252] hover:bg-[#f4f4f4] transition-colors h-12 flex items-center px-1" href="#">Watchlist</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-[#f4f4f4] px-3 py-1 border-b border-outline">
+<span class="material-symbols-outlined text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-48" placeholder="Search Tickers..." type="text"/>
+</div>
+<span class="text-xs font-medium text-secondary">Balance: $42,500.24</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-[#f4f4f4] p-1">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-[#f4f4f4] p-1">account_balance_wallet</span>
+<img alt="User Profile" class="w-7 h-7 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHh5DlMfBxlSoAbpTB_KrvHdB9thPk0eCAEFlRQucQuZ_iXzyHDuqzRi24H0aM0zKujMoguWchFMLzPVeO6bbhR5XYGxEedw0hfsY3OpX69FA8l7lUtNRJ3bvH0Bv1XTc3DUTMIcL9sgvXNdGULW4kxGSDGwHCAYrcuVHiUNx_eV1bXpXMNV3deMvcjmAEV2HrQ9TnI1ZUaXMXU2PCnDzrjwTYeAfHQ2ckYZqJ1eN0qCYMq0BJKUuCMwCQRwu_SDkG4osbhlO2Mw"/>
+</div>
+</nav>
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-4 z-40 bg-[#f4f4f4] border-r border-[#e0e0e0] w-64 pt-16">
+<div class="px-6 mb-8">
+<h2 class="font-bold text-[#161616] text-lg">Tradexa AI</h2>
+<p class="text-[10px] text-secondary tracking-widest uppercase font-bold">Pro OS</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium gap-3" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+<a class="flex items-center px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium gap-3" href="#">
+<span class="material-symbols-outlined">auto_stories</span> Journal
+      </a>
+<a class="flex items-center px-6 py-3 bg-white text-[#0f62fe] border-l-4 border-[#0f62fe] font-['IBM_Plex_Sans'] text-xs font-medium gap-3 scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">swap_horiz</span> Trades
+      </a>
+<a class="flex items-center px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium gap-3" href="#">
+<span class="material-symbols-outlined">query_stats</span> Analytics
+      </a>
+<a class="flex items-center px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium gap-3" href="#">
+<span class="material-symbols-outlined">speed</span> Performance
+      </a>
+</nav>
+<div class="mt-auto border-t border-[#e0e0e0] pt-4">
+<a class="flex items-center px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium gap-3" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+      </a>
+<a class="flex items-center px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium gap-3" href="#">
+<span class="material-symbols-outlined">help</span> Support
+      </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 mt-12 p-4 min-h-screen bg-white">
+<div class="grid grid-cols-12 gap-4">
+<!-- Chart Hero Section -->
+<div class="col-span-12 lg:col-span-9 space-y-4">
+<div class="relative bg-surface-container-low h-[614px] overflow-hidden border border-outline-variant">
+<!-- Mock Candlestick Chart UI -->
+<div class="absolute inset-0 p-4 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-4">
+<span class="font-bold text-lg">BTC/USDT</span>
+<span class="text-tertiary font-mono">68,432.10 +1.24%</span>
+<span class="text-xs bg-surface-container-highest px-2 py-0.5">1H</span>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-secondary cursor-pointer">brush</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer">add_chart</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer">settings</span>
+</div>
+</div>
+<!-- Hero Background for Chart -->
+<div class="flex-1 relative flex items-end justify-around pb-8 px-8 opacity-90">
+<!-- Simplified Visual representation of a chart -->
+<div class="w-4 h-32 bg-error rounded-sm opacity-60"></div>
+<div class="w-4 h-48 bg-error rounded-sm opacity-60"></div>
+<div class="w-4 h-40 bg-tertiary rounded-sm"></div>
+<div class="w-4 h-56 bg-tertiary rounded-sm"></div>
+<div class="w-4 h-64 bg-tertiary rounded-sm"></div>
+<div class="w-4 h-48 bg-error rounded-sm"></div>
+<div class="w-4 h-32 bg-error rounded-sm"></div>
+<div class="w-4 h-52 bg-tertiary rounded-sm relative">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 flex items-center whitespace-nowrap">
+                        REPLAY MARKER
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-r-[4px] border-t-[4px] border-l-transparent border-r-transparent border-t-primary"></div>
+</div>
+</div>
+<div class="w-4 h-72 bg-tertiary rounded-sm opacity-30"></div>
+<div class="w-4 h-60 bg-error rounded-sm opacity-20"></div>
+<div class="w-4 h-44 bg-error rounded-sm opacity-20"></div>
+</div>
+<!-- Grid Lines overlay -->
+<div class="absolute inset-0 pointer-events-none grid grid-cols-6 grid-rows-6 opacity-10">
+<div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-b border-on-surface"></div>
+<div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-b border-on-surface"></div>
+<div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-b border-on-surface"></div>
+<div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-r border-b border-on-surface"></div><div class="border-b border-on-surface"></div>
+</div>
+</div>
+</div>
+<!-- Replay Control Bar -->
+<div class="bg-[#f4f4f4] border border-outline-variant p-4 space-y-4">
+<div class="flex items-center gap-6">
+<button class="w-12 h-12 bg-primary text-white flex items-center justify-center hover:bg-[#0043ce] transition-colors">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between text-[10px] font-bold text-secondary tracking-wider uppercase">
+<span>Oct 24, 2023 | 09:30 AM</span>
+<span>Session Progress: 64%</span>
+<span>Oct 24, 2023 | 04:00 PM</span>
+</div>
+<div class="relative h-2 bg-surface-container-highest cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 bg-primary w-[64%]"></div>
+<div class="absolute left-[64%] top-1/2 -translate-y-1/2 w-4 h-4 bg-primary border-2 border-white shadow-sm"></div>
+</div>
+</div>
+<div class="w-48 flex items-center gap-3 border-l border-outline-variant pl-6">
+<span class="text-[10px] font-bold text-secondary uppercase">Speed</span>
+<input class="flex-1 accent-primary h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" max="4" min="0.5" step="0.5" type="range" value="1"/>
+<span class="text-xs font-mono font-bold w-8 text-right">1.0x</span>
+</div>
+</div>
+</div>
+<!-- Session Performance Summary (Visible after session) -->
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-low border border-outline-variant p-4 flex items-center justify-between">
+<div>
+<h3 class="text-xs font-bold text-secondary uppercase tracking-widest mb-1">Session Grade</h3>
+<p class="text-3xl font-bold text-tertiary">A+</p>
+</div>
+<span class="material-symbols-outlined text-tertiary opacity-30 text-4xl">verified</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4">
+<h3 class="text-xs font-bold text-secondary uppercase tracking-widest mb-1">Execution Match</h3>
+<p class="text-xl font-bold">94.2%</p>
+<div class="w-full bg-surface-container-highest h-1.5 mt-2">
+<div class="bg-tertiary h-full w-[94%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4">
+<h3 class="text-xs font-bold text-secondary uppercase tracking-widest mb-1">Market Correlation</h3>
+<p class="text-xl font-bold text-primary">+0.88</p>
+<p class="text-[10px] text-on-surface-variant">Strong bullish alignment</p>
+</div>
+</div>
+</div>
+<!-- Practice Execution Panel -->
+<div class="col-span-12 lg:col-span-3">
+<div class="bg-white border border-outline-variant h-full flex flex-col">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low">
+<h2 class="text-sm font-bold uppercase tracking-widest">Execution Panel</h2>
+</div>
+<div class="flex-1 p-4 space-y-6">
+<div class="flex gap-2 p-1 bg-surface-container-high">
+<button class="flex-1 py-2 text-xs font-bold bg-white shadow-sm border border-outline-variant">BUY / LONG</button>
+<button class="flex-1 py-2 text-xs font-bold text-secondary hover:bg-white/50 transition-colors">SELL / SHORT</button>
+</div>
+<div class="space-y-4">
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-secondary uppercase">Entry Price</label>
+<div class="relative">
+<input class="w-full bg-[#f4f4f4] border-0 border-b border-outline focus:border-primary focus:ring-0 text-sm font-mono h-10 px-3" type="text" value="68,142.00"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-secondary">USDT</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-secondary uppercase">Stop Loss</label>
+<div class="relative">
+<input class="w-full bg-[#f4f4f4] border-0 border-b border-error focus:border-error focus:ring-0 text-sm font-mono h-10 px-3" type="text" value="67,850.00"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-error font-bold"> -0.42%</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-secondary uppercase">Take Profit</label>
+<div class="relative">
+<input class="w-full bg-[#f4f4f4] border-0 border-b border-tertiary focus:border-tertiary focus:ring-0 text-sm font-mono h-10 px-3" type="text" value="69,500.00"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-tertiary font-bold">+1.98%</span>
+</div>
+</div>
+<div class="pt-2">
+<div class="flex justify-between text-[10px] font-bold text-secondary uppercase mb-2">
+<span>Risk/Reward</span>
+<span class="text-on-background">1 : 4.71</span>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-secondary uppercase mb-2">
+<span>Potential Profit</span>
+<span class="text-tertiary">+$1,358.00</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-white font-bold text-xs uppercase tracking-widest hover:bg-[#0043ce] transition-all">
+                Execute Simulated Trade
+            </button>
+</div>
+<div class="p-4 bg-surface-container-low border-t border-outline-variant space-y-3">
+<h3 class="text-[10px] font-bold text-secondary uppercase tracking-widest">Active Orders</h3>
+<div class="space-y-2">
+<div class="bg-white p-2 border border-outline-variant flex justify-between items-center">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-tertiary">LONG BTC</span>
+<span class="text-[10px] font-mono">@ 67,200.00</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary">+$242.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Trade History Bento Grid Section -->
+<div class="mt-8 grid grid-cols-12 gap-4">
+<div class="col-span-12">
+<h2 class="text-xl font-bold mb-4">Past Sessions Review</h2>
+</div>
+<!-- Session Card 1 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-low border border-outline-variant group hover:border-primary transition-colors cursor-pointer overflow-hidden">
+<div class="h-32 w-full overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A high-fidelity trading chart visualization with dark theme aesthetics, featuring sharp green and red candlestick patterns against a clean white background. Subtle grid lines and financial indicators like moving averages provide technical depth. The lighting is crisp and the composition is professional and analytical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbK-FTn9I-mX11jJg3KdXyCIPAj2ZW7Cc_yl-_jTE6_R6GH5OIfUkJ0CqW-s1SJk0F1LoTC1QjSI0WH515sKbFP8nZy1ldQlYGS4Nbvfuuq8m5xkrRZF5F8_TIrl9NJZKHlDm-DotKD-237cfGhk8kPp-ou9rPgyLppsx5b5oK4AkYKgBH8ajG7tghcUrd1qua8Cfllm9_ZUUt0kkYx7exaplosm7BN5885YsNns55OAcEkPL3dfxXzORauH-THltggTs5MLbxdA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-secondary uppercase">ETH/USDT • 15m</span>
+<span class="text-xs font-bold text-tertiary">GRADE B+</span>
+</div>
+<h4 class="font-bold text-sm">Trend Breakout Practice</h4>
+<p class="text-xs text-secondary mt-1">Focus on entry timing at psychological levels.</p>
+</div>
+</div>
+<!-- Session Card 2 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-low border border-outline-variant group hover:border-primary transition-colors cursor-pointer overflow-hidden">
+<div class="h-32 w-full overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Close-up macro shot of a sleek, dark trading terminal screen showing complex financial data and flowing graph lines. The color palette is professional IBM blue and white, with accents of high-contrast red and green data points. Soft natural light reflects off the display, creating a premium workspace atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChMaOnHHEqhYi3GrBUUF-04i3-2wDmQwF32vhqj_SbgK2S4rq2wVP6SEyg379h1Q4sU5etgw8MJX2ONGyAzee1MZLHeDBZmd7qDcnXP-J6lpH-U_gqG0oyJkT9P7KUO7j0E5r8sE2jIngQuZ5wypnvYPrwO_EyVjInjnawHZJiIRhROb3o66_oBoPSOjmEjF5WnGqLhUy4dU07mAdgvZ00YoH1nybPRP2ghKfRFE3PmjCpouTJ7BoBPZ8qX8OOZR1g--K4e0iymQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-secondary uppercase">NVDA • 5m</span>
+<span class="text-xs font-bold text-error">GRADE D</span>
+</div>
+<h4 class="font-bold text-sm">Earnings Volatility Drill</h4>
+<p class="text-xs text-secondary mt-1">Simulation of high-frequency post-market moves.</p>
+</div>
+</div>
+<!-- Session Card 3 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-low border border-outline-variant group hover:border-primary transition-colors cursor-pointer overflow-hidden">
+<div class="h-32 w-full overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Elegant minimalist financial data visualization featuring abstract rising bar charts in a clean, high-contrast light mode environment. The bars transition through shades of deep corporate blue and slate gray. The lighting is diffused and professional, emphasizing clarity and systematic organization of data for enterprise analysis." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwBIv6NUUB3jCZwI0Ej-DE6Nr6uapzWYGgKXcyMR3x4wBEAJ42fN7gQPjXPAklE5v9IB89z07aulHPf8vLS8qEqtLOiZBNDNX45KmvC92x9NTUaj-aE9xk6TftYS-JfdG2rvfyuU1op4NoMjjHc1ajnrq3YGwBsR0llRWWMv5chI67mY3Ze62hjaxx-5A23K8xZ2ZMq_OxVWePeuDhWbUdm8c5TCM3K0BqERXiVkqcqXvcCgZ8owrVAl9hxWV0a81tndFIM11wOA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-secondary uppercase">S&amp;P 500 • 1D</span>
+<span class="text-xs font-bold text-tertiary">GRADE A-</span>
+</div>
+<h4 class="font-bold text-sm">Macro Swing Training</h4>
+<p class="text-xs text-secondary mt-1">Historical replay of the 2022 market pivot points.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Suppressed based on logic for details screens, but active for main replay) -->
+<button class="fixed bottom-6 right-6 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

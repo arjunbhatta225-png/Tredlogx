@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#c6c6c6",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#161616",
+                        "outline-variant": "#e0e0e0",
+                        "on-background": "#161616",
+                        "primary": "#0f62fe",
+                        "tertiary": "#198038",
+                        "on-primary-fixed": "#001d6c",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f4f4f4",
+                        "error": "#da1e28",
+                        "secondary": "#6f6f6f",
+                        "primary-container": "#d0e2ff",
+                        "secondary-fixed": "#e0e0e0",
+                        "surface-container-high": "#e0e0e0",
+                        "secondary-container": "#e0e0e0",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#750e13",
+                        "tertiary-fixed-dim": "#42be65",
+                        "background": "#ffffff",
+                        "on-secondary-fixed-variant": "#525252",
+                        "primary-fixed": "#d0e2ff",
+                        "primary-fixed-dim": "#78a9ff",
+                        "on-tertiary-container": "#044317",
+                        "on-surface-variant": "#525252",
+                        "error-container": "#fff1f1",
+                        "inverse-on-surface": "#f4f4f4",
+                        "surface-tint": "#0f62fe",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#044317",
+                        "tertiary-fixed": "#a7f0ba",
+                        "surface-variant": "#f4f4f4",
+                        "surface-container": "#f4f4f4",
+                        "surface-bright": "#ffffff",
+                        "surface-dim": "#e0e0e0",
+                        "on-surface": "#161616",
+                        "surface": "#ffffff",
+                        "on-secondary-fixed": "#161616",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-tertiary-fixed": "#022d0d",
+                        "tertiary-container": "#a7f0ba",
+                        "inverse-primary": "#78a9ff",
+                        "on-primary-fixed-variant": "#0043ce",
+                        "outline": "#8d8d8d",
+                        "on-secondary-container": "#525252",
+                        "inverse-surface": "#393939"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["IBM Plex Sans"],
+                        "display": ["IBM Plex Sans"],
+                        "body": ["IBM Plex Sans"],
+                        "label": ["IBM Plex Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-[#161616] font-['IBM_Plex_Sans'] text-sm tracking-tight flex justify-between items-center h-12 w-full px-4 z-50 fixed top-0 border-b border-[#e0e0e0] dark:border-[#393939] flat no shadows">
+<div class="flex items-center gap-8">
+<span class="text-xl font-semibold tracking-tighter text-[#161616] dark:text-white">Tradexa</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-[#525252] dark:text-[#a8a8a8] hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors h-12 flex items-center px-2" href="#">Dashboard</a>
+<a class="text-[#525252] dark:text-[#a8a8a8] hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors h-12 flex items-center px-2" href="#">Journal</a>
+<a class="text-[#0f62fe] dark:text-[#78a9ff] font-semibold border-b-2 border-[#0f62fe] h-12 flex items-center px-2" href="#">About</a>
+<a class="text-[#525252] dark:text-[#a8a8a8] hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors h-12 flex items-center px-2" href="#">Pricing</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden lg:block text-secondary font-medium">Balance: $42,500.24</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined align-middle" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#f4f4f4] dark:hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined align-middle" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+</div>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsOsDoFJNWUh_TXyMSXUdWdaBKeplQ1EsLPmRNakhNXTVQPty1owZC0ny0wBTBUS3nO8v6XYUG3_ZYD8m5xIuFBAhJKLkxgmQxle_2SHx_Z9JIo756uHzKBqFywQ-O8WneIbR-JhNIwTwSAEWttC_2urAuV74sC0uK15RykLqATxR92ut6EE6SZG1YlAT3Jp2xex0S8fZVMxlJCcrQ7UptbUcY0i78H1s-B0RxJmGiIG1MT66YqOfXCQ0A2bnDizYYvezjlQyKRw"/>
+</div>
+</header>
+<main class="pt-12">
+<!-- Hero Section -->
+<section class="relative h-[819px] flex items-center overflow-hidden bg-[#161616] text-white">
+<div class="absolute inset-0 z-0 opacity-40">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-contrast visual representing financial markets with abstract digital data streams. The scene is dominated by a sleek, dark mode aesthetic featuring deep charcoals and IBM blue highlights. Glowing vertical lines mimic stock market candles, reflecting off a polished obsidian-like floor. The lighting is moody and focused, creating an atmosphere of institutional-grade precision and technological power." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcKWERvFYIznIir3sM1WV9d9zdZPUZFenpjnUxz-cF7SLxQpiUQhOKS6yOC-DQhNAbLzG0AduWab_vqxce4-WTq8NAwCja6i_gPR3sqvLMh_O0sobWzX69xegkhzFjCkb_MSiLbDyYDlywsMszt0dRwdD0Bny9oT2YOHGIApmxVAw6QUWmb_1CkbECALpA8HLeRML4pHCrzAyIVeJULpLuiAh4S6vd03QtCprk2IG5M9fY0t1Uwl_b3PTje0JniNPp9zbQp2jXIQ"/>
+</div>
+<div class="container mx-auto px-6 relative z-10">
+<div class="max-w-3xl">
+<span class="text-primary font-semibold tracking-widest uppercase text-xs mb-4 block">Institutional-Grade OS</span>
+<h1 class="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-8">Empowering serious traders with AI discipline.</h1>
+<p class="text-xl text-secondary-fixed max-w-xl mb-10 font-light leading-relaxed">Tradexa is the operating system for the modern trader. We bridge the gap between retail speculation and institutional performance through data-driven rigor.</p>
+<div class="flex gap-4">
+<button class="bg-primary text-white px-8 py-3 font-semibold hover:bg-[#0353e9] transition-all">Join the Elite</button>
+<button class="border border-white text-white px-8 py-3 font-semibold hover:bg-white hover:text-[#161616] transition-all">View Methodology</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Mission -->
+<section class="py-24 bg-white border-b border-outline-variant">
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="text-3xl font-bold tracking-tight mb-6">Our Mission: Eliminating Emotional Vulnerability</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-6">In the high-stakes world of trading, the human brain is the greatest liability. Fear, greed, and fatigue cloud judgment. Our mission is to automate discipline.</p>
+<p class="text-on-surface-variant text-lg leading-relaxed">We provide the tools that force objectivity, ensuring every trade is backed by data, not impulse. We are building the infrastructure for the next generation of sovereign traders.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-8 h-48 flex flex-col justify-end">
+<span class="text-4xl font-bold text-primary mb-2">95%</span>
+<span class="text-xs font-semibold uppercase tracking-widest text-secondary">Traders Fail Long-term</span>
+</div>
+<div class="bg-surface-container-high p-8 h-48 flex flex-col justify-end">
+<span class="text-4xl font-bold text-tertiary mb-2">40%</span>
+<span class="text-xs font-semibold uppercase tracking-widest text-secondary">Efficiency Gain via AI</span>
+</div>
+<div class="col-span-2 bg-primary text-white p-8 h-48 flex flex-col justify-end">
+<span class="text-4xl font-bold mb-2">Institutional</span>
+<span class="text-xs font-semibold uppercase tracking-widest opacity-80">Grade execution for everyone</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Problem (Bento Style) -->
+<section class="py-24 bg-surface-container-low">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold tracking-tight mb-4">Why Most Traders Fail</h2>
+<p class="text-secondary max-w-2xl mx-auto">The market is designed to exploit cognitive biases. Without a systematic operating system, the retail trader is always at a disadvantage.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white p-10 border-b-4 border-error">
+<span class="material-symbols-outlined text-error text-4xl mb-6" data-icon="psychology_alt">psychology_alt</span>
+<h3 class="text-xl font-bold mb-4">Emotional Impulse</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Trading based on "gut feeling" rather than back-tested data leads to inconsistent results and eventual bankruptcy.</p>
+</div>
+<div class="bg-white p-10 border-b-4 border-error">
+<span class="material-symbols-outlined text-error text-4xl mb-6" data-icon="data_exploration">data_exploration</span>
+<h3 class="text-xl font-bold mb-4">Information Overload</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Too many indicators and noise prevent clear decision-making. Traders get paralyzed by conflicting signals.</p>
+</div>
+<div class="bg-white p-10 border-b-4 border-error">
+<span class="material-symbols-outlined text-error text-4xl mb-6" data-icon="running_with_errors">running_with_errors</span>
+<h3 class="text-xl font-bold mb-4">Zero Accountability</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Failing to journal and analyze mistakes means repeating the same errors indefinitely. Discipline cannot exist without tracking.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- The Solution (Asymmetric Layout) -->
+<section class="py-24 bg-white overflow-hidden">
+<div class="container mx-auto px-6">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="lg:w-1/2 relative">
+<div class="bg-primary absolute -top-10 -left-10 w-64 h-64 opacity-10"></div>
+<img class="shadow-2xl relative z-10 border border-outline-variant" data-alt="A sophisticated data visualization dashboard displayed on a high-resolution professional monitor. The UI is minimalist and dark-themed, featuring complex heatmaps, real-time candlestick charts, and performance metrics. The ambient lighting is a cool blue, suggesting a high-tech financial control center. Every pixel conveys data-driven precision and professional enterprise-level software design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVWgz0ny70s20J6AyzuTs-NfWYIxUJWukJfjcvI-3zLJojQaWSy8buwNGPAft6GFECdfgWjON8cFdSmEqgxVcjxfumLwlLhVBpJL-Atxt8-4NalZJBC6gv0wiglS7640fmfzgeDnf4jRpG1KGM2mufAmtMxY0eZRWA1w_wvdwLQMqxjC2M3fgislEdXow-Rg73zULAY7s5Y_SPPKbqj0UlJ9l17oJmutCT81wfQCtDCSLuTBxhLtioaw1dCqROUnBzHZJAH1VbDg"/>
+</div>
+<div class="lg:w-1/2">
+<h2 class="text-4xl font-bold tracking-tight mb-8">The Solution: Tradexa AI OS</h2>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-primary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="auto_graph" data-weight="fill">auto_graph</span>
+</div>
+<div>
+<h4 class="text-lg font-bold mb-2">Automated Journaling</h4>
+<p class="text-on-surface-variant text-sm">Every trade is synced and analyzed. We identify your "A-setup" and warn you when you deviate from your plan.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-tertiary-container text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="verified_user" data-weight="fill">verified_user</span>
+</div>
+<div>
+<h4 class="text-lg font-bold mb-2">Proprietary Risk Engine</h4>
+<p class="text-on-surface-variant text-sm">Hard-coded limits that prevent catastrophic losses. We act as your digital risk manager, enforcing 1:3 RR ratios.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-surface-container-highest text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div>
+<h4 class="text-lg font-bold mb-2">Institutional Analytics</h4>
+<p class="text-on-surface-variant text-sm">Access the same metrics used by hedge funds: Sharpe ratio, maximum drawdown analysis, and expectancy modeling.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Who We Help -->
+<section class="py-24 bg-[#161616] text-white">
+<div class="container mx-auto px-6">
+<div class="mb-16">
+<h2 class="text-4xl font-bold tracking-tight">Built for Every Professional Level</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-1px bg-[#393939]">
+<div class="bg-[#161616] p-12 hover:bg-[#262626] transition-colors">
+<span class="text-primary font-bold mb-4 block">01</span>
+<h3 class="text-2xl font-bold mb-6">Retail Traders</h3>
+<p class="text-secondary-fixed text-sm leading-relaxed">Transition from hobbyist to professional with disciplined logging and bias detection tools.</p>
+</div>
+<div class="bg-[#161616] p-12 hover:bg-[#262626] transition-colors">
+<span class="text-primary font-bold mb-4 block">02</span>
+<h3 class="text-2xl font-bold mb-6">Prop Firm Traders</h3>
+<p class="text-secondary-fixed text-sm leading-relaxed">Strict drawdown management and metric verification to help you pass evaluations and maintain funding.</p>
+</div>
+<div class="bg-[#161616] p-12 hover:bg-[#262626] transition-colors">
+<span class="text-primary font-bold mb-4 block">03</span>
+<h3 class="text-2xl font-bold mb-6">Hedge Funds</h3>
+<p class="text-secondary-fixed text-sm leading-relaxed">Full-fleet management, performance auditing, and capital allocation models for professional teams.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Trust Us -->
+<section class="py-24 bg-white">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-xl">
+<h2 class="text-4xl font-bold tracking-tight mb-4">Security and Transparency First</h2>
+<p class="text-secondary">Your data is your edge. We treat it with the same security protocols as top-tier financial institutions.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="lock" data-weight="fill">lock</span>
+<span class="text-xs font-semibold">AES-256 Encrypted</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="text-xs font-semibold">SOC2 Compliant</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="flex gap-6 items-start">
+<div class="text-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="visibility">visibility</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">Verified Data Only</h4>
+<p class="text-on-surface-variant leading-relaxed">Unlike manual journals, Tradexa integrates directly with brokers. We provide non-custodial, immutable proof of performance that you can share with investors.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="text-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="shield">shield</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">Privacy Centric</h4>
+<p class="text-on-surface-variant leading-relaxed">We never sell your trade data. Your edge is yours alone. Our business model is subscription-based, not data-harvesting based.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#161616] text-[#a8a8a8] pt-20 pb-10 border-t border-[#393939]">
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
+<div class="lg:col-span-2">
+<span class="text-2xl font-bold tracking-tighter text-white mb-6 block">Tradexa</span>
+<p class="max-w-xs mb-8 text-sm leading-relaxed">The professional operating system for traders who demand institutional-grade clarity and performance.</p>
+<div class="flex gap-4">
+<a class="w-8 h-8 flex items-center justify-center bg-[#262626] hover:bg-primary transition-colors" href="#">
+<img alt="X" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJDvnRgUw2_2T5W1oN4c8TZ7lFLS8Rhl2xVRzWUaM_0of-xzJRFlzgObBgpUtaL74g5oTjoUqlcOgXetiIynK7oOL17iyuW6AzLuTDXsDZZ7QvBhA5bR1-oK78wDhwcqAuPMDapuJhahQPLYPkiTMH01OJPL1YfRrUBcuL49cWIqsJlmPvs0jElNWaenFdC7eoygu476f2fOwl1PxdG3rx8meP42x-4Ou8u92mDo-QRodzIe5y4-On2l2dkGYa83RacrXfZ3P-Mw"/>
+</a>
+<a class="w-8 h-8 flex items-center justify-center bg-[#262626] hover:bg-primary transition-colors" href="#">
+<img alt="IG" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-cJsHkqzViULxUwVhn-5De4ewcP7NTti6WctKBmjTpzUOr_q2PPvmCM9bR2UXPUzXZBx2p1BNaCWxEfvgiP3H3BUY7QJmI-kLK-hG186NN_I6c3WYvK_utx9qaMJsalny-oJ6KdoMtkMCOXZuCKoFBhRNvt5SRYS12hhR1idX_hCZ35Mp8yM6oXdT_zLzMmERpi4QwjHrF2snyWR4i-xVQ1iJuA4SLslyyxC99Mek92NZpfnLXKkFKGVlQW9kFSVL55EMwkC5dg"/>
+</a>
+<a class="w-8 h-8 flex items-center justify-center bg-[#262626] hover:bg-primary transition-colors" href="#">
+<img alt="LinkedIn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMB7zTlig7Vo_-JOg3gxjBdIcOZsxIakA40sT87nKIx3WP8By8LJY5zmhlKwigCUTcs4ydQAVXlfN-QrILKDha2J77XJymdMneP4dZWaiqfzQlUR0k6_un0Kox_rBcHFw85M8GVKdUfiibWdSTpSQVBHJ7PS_CVhdURIy3FBF_4trrrc4TYxqrU0u048XfVYq-0xkYuWd5fPYlY7SO5t4hsNRvSV6fu3M9j-NiIGbd07z-sJmlS3al8ey44EfcjTsXD3zDLIyZvw"/>
+</a>
+<a class="w-8 h-8 flex items-center justify-center bg-[#262626] hover:bg-primary transition-colors" href="#">
+<img alt="YT" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0xuiyfbmDJmhLw4G_0H0_2A_TuxvZy5BMWWXXvyZKjnjEV3Cin-CkaW6dfU_3UndUJaV2TpktaU7-fRbh1R4b1ADGBs6fwoTpsi79anJjDOnLod5_aD-0grPIA-AhaFiBZAujecO_MFv8vML5wENpSlRAF77IJcdHhLYEkpnPkmp9F4xnk1Qu-F0bKUVmUd5QI0fkwU7u2k4sAu4LxBjLpHKmCNdTFAhwYI8A1jpQ4vYksPrWQdLdNIWDm_SZspQ17HCjtbFUmA"/>
+</a>
+<a class="w-8 h-8 flex items-center justify-center bg-[#262626] hover:bg-primary transition-colors" href="#">
+<img alt="Discord" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw5HFEFhtJpjkRNCUFmDCrFvgrQjk746SxRperqX9bApPv_HWXqGsDHfZGi3qugSLkLzTdXT7ALwLVdQ6KGYLqd7g5HtNHNsSia51e46A2HesiZr2Oewblml4apEjIveETvIO_SqxmuVvPSts77Q1Ca9uh02DezkBhm3QgdCbI6zhL75othwM7efcsWqQ8uPtZyCaoQDd4pToSJdurP61St_UmmFb5gEsxOY_Q5r5Ta1Pv77XVwK10WqBddwNbjg6FS9ZYXy1StA"/>
+</a>
+</div>
+</div>
+<div>
+<h5 class="text-white font-semibold text-sm mb-6">Company</h5>
+<ul class="space-y-4 text-xs">
+<li><a class="hover:text-white transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Methodology</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-semibold text-sm mb-6">Product</h5>
+<ul class="space-y-4 text-xs">
+<li><a class="hover:text-white transition-colors" href="#">AI Journal</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Risk Manager</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Analytics Pro</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Integrations</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-semibold text-sm mb-6">Resources</h5>
+<ul class="space-y-4 text-xs">
+<li><a class="hover:text-white transition-colors" href="#">Blog</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Documentation</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Trading Guides</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Help Center</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-[#393939] flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest font-medium">
+<span>© 2024 Tradexa AI. All Rights Reserved.</span>
+<div class="flex gap-8">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

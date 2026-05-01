@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#c6c6c6",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#161616",
+                    "outline-variant": "#e0e0e0",
+                    "on-background": "#161616",
+                    "primary": "#0f62fe",
+                    "tertiary": "#198038",
+                    "on-primary-fixed": "#001d6c",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f4f4f4",
+                    "error": "#da1e28",
+                    "secondary": "#6f6f6f",
+                    "primary-container": "#d0e2ff",
+                    "secondary-fixed": "#e0e0e0",
+                    "surface-container-high": "#e0e0e0",
+                    "secondary-container": "#e0e0e0",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#750e13",
+                    "tertiary-fixed-dim": "#42be65",
+                    "background": "#ffffff",
+                    "on-secondary-fixed-variant": "#525252",
+                    "primary-fixed": "#d0e2ff",
+                    "primary-fixed-dim": "#78a9ff",
+                    "on-tertiary-container": "#044317",
+                    "on-surface-variant": "#525252",
+                    "error-container": "#fff1f1",
+                    "inverse-on-surface": "#f4f4f4",
+                    "surface-tint": "#0f62fe",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#044317",
+                    "tertiary-fixed": "#a7f0ba",
+                    "surface-variant": "#f4f4f4",
+                    "surface-container": "#f4f4f4",
+                    "surface-bright": "#ffffff",
+                    "surface-dim": "#e0e0e0",
+                    "on-surface": "#161616",
+                    "surface": "#ffffff",
+                    "on-secondary-fixed": "#161616",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-tertiary-fixed": "#022d0d",
+                    "tertiary-container": "#a7f0ba",
+                    "inverse-primary": "#78a9ff",
+                    "on-primary-fixed-variant": "#0043ce",
+                    "outline": "#8d8d8d",
+                    "on-secondary-container": "#525252",
+                    "inverse-surface": "#393939"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans"],
+                    "display": ["IBM Plex Sans"],
+                    "body": ["IBM Plex Sans"],
+                    "label": ["IBM Plex Sans"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f4f4f4; }
+        ::-webkit-scrollbar-thumb { background: #c6c6c6; }
+        ::-webkit-scrollbar-thumb:hover { background: #8d8d8d; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-12 w-full px-4 z-50 fixed top-0 border-b border-[#e0e0e0] bg-white font-['IBM_Plex_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-semibold tracking-tighter text-[#161616]">Tradexa</span>
+<nav class="hidden md:flex gap-6 items-center h-full">
+<a class="text-[#525252] hover:bg-[#f4f4f4] transition-colors px-2 h-full flex items-center" href="#">Dashboard</a>
+<a class="text-[#525252] hover:bg-[#f4f4f4] transition-colors px-2 h-full flex items-center" href="#">Markets</a>
+<a class="text-[#0f62fe] font-semibold border-b-2 border-[#0f62fe] px-2 h-full flex items-center" href="#">Legal Hub</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden sm:block text-secondary font-medium">Balance: $42,500.24</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-[#f4f4f4] transition-colors rounded-sm">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#f4f4f4] transition-colors rounded-sm">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" data-alt="A professional headshot of a corporate executive in a modern business environment. The lighting is soft and flattering, emphasizing a clean and high-end aesthetic consistent with an enterprise software interface. The background is a blurred office space with subtle blue and grey tones reflecting the primary brand palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQGPYqGOx3e5CRT0fJejXmqRtuZCCbBj5ofETptDaGLz0CF3z8nZMrhrYHthxrfS5D-9ZHgSqZmUR_FrYe5pnurpeWSO_jWgHFgXWWUplKqD4X3tR1LrO939fBv4XxcDKfBL2OBR4kzRNEq_jPura4BZDbOQ2Djds7vU1VH8ar6WK5oZw3sIXin1IFhd4TxDvUuxjAT0edydKrkArZK-XTaPfJRffTeSm6Giov0w8nN2EyQsWiL5BIEG9vj8FTqpvXetCaOM9EEg"/>
+</div>
+</div>
+</header>
+<div class="flex pt-12 min-h-screen">
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-12 h-[calc(100vh-3rem)] w-64 border-r border-[#e0e0e0] bg-[#f4f4f4] py-4 z-40 hidden md:flex font-['IBM_Plex_Sans'] text-xs font-medium">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary flex items-center justify-center text-white font-bold text-lg">T</div>
+<div>
+<div class="font-bold text-[#161616] text-sm">Tradexa AI</div>
+<div class="text-[#525252] opacity-70">Pro OS</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<p class="px-2 mb-2 text-[10px] uppercase tracking-wider text-secondary font-bold">Main Console</p>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all rounded-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all rounded-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="auto_stories">auto_stories</span>
+<span>Journal</span>
+</a>
+<p class="px-2 mt-6 mb-2 text-[10px] uppercase tracking-wider text-secondary font-bold">Documentation</p>
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-[#0f62fe] border-l-4 border-[#0f62fe] transition-all rounded-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+<span>Privacy Policy</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all rounded-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="gavel">gavel</span>
+<span>Terms of Service</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all rounded-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="warning">warning</span>
+<span>Risk Disclaimer</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all rounded-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="verified_user">verified_user</span>
+<span>Compliance</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#525252] hover:bg-[#e5e5e5] transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 bg-white px-6 md:px-12 py-12">
+<div class="max-w-4xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12 border-b border-outline-variant pb-8">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+<span class="text-xs font-semibold tracking-widest uppercase">Legal Documentation</span>
+</div>
+<h1 class="text-4xl font-semibold text-on-surface tracking-tight mb-4">Privacy Policy</h1>
+<div class="flex flex-wrap items-center gap-6 text-sm text-secondary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="calendar_today">calendar_today</span>
+<span>Last Updated: October 24, 2023</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="schedule">schedule</span>
+<span>Reading Time: 8 min</span>
+</div>
+<button class="flex items-center gap-2 text-primary font-medium hover:underline">
+<span class="material-symbols-outlined text-base" data-icon="download">download</span>
+<span>Download PDF</span>
+</button>
+</div>
+</div>
+<!-- Abstract / Summary Bento Card -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+<div class="md:col-span-2 bg-surface-container p-6 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-semibold mb-2">Policy Summary</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                Tradexa values your privacy above all. This document outlines how we collect, process, and protect your personal and financial data when using our AI-driven trading operating system.
+                            </p>
+</div>
+<div class="mt-4 flex gap-4">
+<span class="px-2 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-wider">GDPR Compliant</span>
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold uppercase tracking-wider">Encryption Active</span>
+</div>
+</div>
+<div class="bg-primary p-6 text-white flex flex-col justify-center">
+<span class="material-symbols-outlined text-3xl mb-2" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<p class="text-xs uppercase font-bold tracking-widest opacity-80 mb-1">Our Promise</p>
+<p class="text-lg font-semibold leading-tight">Zero unauthorized data sharing. Ever.</p>
+</div>
+</div>
+<!-- Long-form Content -->
+<article class="prose prose-sm max-w-none text-on-surface leading-relaxed">
+<section class="mb-10">
+<h2 class="text-2xl font-semibold mb-4 border-l-4 border-primary pl-4">1. Information Collection</h2>
+<p class="mb-4 text-on-surface-variant">
+                            We collect information that you provide directly to us when you create an account, participate in any interactive features of the Services, fill out a form, or communicate with us.
+                        </p>
+<ul class="space-y-3 list-none pl-0">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span><strong>Identity Data:</strong> Full name, date of birth, and government-issued identification for KYC compliance.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span><strong>Financial Information:</strong> Linked bank accounts, wallet addresses, and transaction history.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span><strong>Technical Logs:</strong> IP addresses, browser types, and unique device identifiers for security auditing.</span>
+</li>
+</ul>
+</section>
+<section class="mb-10">
+<h2 class="text-2xl font-semibold mb-4 border-l-4 border-primary pl-4">2. AI Training &amp; Data Usage</h2>
+<p class="mb-4 text-on-surface-variant">
+                            Tradexa utilizes advanced machine learning models to provide trading insights. We handle your trade data with the highest sensitivity:
+                        </p>
+<div class="bg-surface-container-low p-6 border-l-2 border-outline mb-4">
+<p class="italic text-sm text-on-surface">
+                                "All trade-specific data used for AI refinement is strictly anonymized and aggregated. Personal identification is decoupled from algorithmic processing layers."
+                            </p>
+</div>
+</section>
+<section class="mb-10">
+<h2 class="text-2xl font-semibold mb-4 border-l-4 border-primary pl-4">3. Data Retention and Deletion</h2>
+<p class="mb-4 text-on-surface-variant">
+                            We retain your information for as long as necessary to fulfill the purposes for which it was collected and to comply with legal obligations.
+                        </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-4 border border-outline-variant">
+<h4 class="font-bold text-sm mb-1">Active Accounts</h4>
+<p class="text-xs text-secondary">Data is stored securely on encrypted servers with real-time backups.</p>
+</div>
+<div class="p-4 border border-outline-variant">
+<h4 class="font-bold text-sm mb-1">Closed Accounts</h4>
+<p class="text-xs text-secondary">Transactional data is archived for 7 years as per financial regulations.</p>
+</div>
+</div>
+</section>
+<section class="mb-10">
+<h2 class="text-2xl font-semibold mb-4 border-l-4 border-primary pl-4">4. Your Rights</h2>
+<p class="mb-4 text-on-surface-variant">
+                            Depending on your location, you may have the following rights regarding your personal data:
+                        </p>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-4 hover:bg-surface-container transition-colors">
+<div class="bg-primary-container p-2">
+<span class="material-symbols-outlined text-primary" data-icon="visibility">visibility</span>
+</div>
+<div>
+<h4 class="font-semibold">Right of Access</h4>
+<p class="text-xs text-secondary">Request a copy of the personal data we hold about you at any time.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 hover:bg-surface-container transition-colors">
+<div class="bg-primary-container p-2">
+<span class="material-symbols-outlined text-primary" data-icon="delete_forever">delete_forever</span>
+</div>
+<div>
+<h4 class="font-semibold">Right to Erasure</h4>
+<p class="text-xs text-secondary">Ask us to delete your personal information, subject to regulatory retention mandates.</p>
+</div>
+</div>
+</div>
+</section>
+</article>
+<!-- Helpful Footer -->
+<div class="mt-16 p-8 bg-surface-container-low text-center border border-outline-variant">
+<h3 class="text-lg font-semibold mb-2">Still have questions?</h3>
+<p class="text-sm text-secondary mb-6">Our compliance team is available to assist you with any legal inquiries.</p>
+<div class="flex justify-center gap-4">
+<button class="bg-primary text-white px-6 py-2 text-sm font-semibold hover:opacity-90 transition-opacity">Contact Legal Team</button>
+<button class="border border-primary text-primary px-6 py-2 text-sm font-semibold hover:bg-primary-container transition-colors">Help Center</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Global Footer -->
+<footer class="bg-[#161616] text-white py-12 px-6 md:px-12 md:ml-64">
+<div class="max-w-6xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="md:col-span-2">
+<h2 class="text-2xl font-bold tracking-tighter mb-4">Tradexa</h2>
+<p class="text-surface-container-highest text-sm max-w-sm mb-6 leading-relaxed">
+                        The next-generation operating system for professional traders. Powered by AI, secured by institutional-grade protocols.
+                    </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined opacity-60 hover:opacity-100 cursor-pointer" data-icon="hub">hub</span>
+<span class="material-symbols-outlined opacity-60 hover:opacity-100 cursor-pointer" data-icon="public">public</span>
+<span class="material-symbols-outlined opacity-60 hover:opacity-100 cursor-pointer" data-icon="code">code</span>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest mb-4">Platform</h4>
+<ul class="space-y-2 text-sm text-surface-container-highest">
+<li><a class="hover:text-primary transition-colors" href="#">Analytics Engine</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Execution API</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Institutional</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest mb-4">Legal</h4>
+<ul class="space-y-2 text-sm text-surface-container-highest">
+<li><a class="text-white font-semibold underline" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Risk Disclaimer</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Regulatory Status</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-inverse-surface flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-outline">
+<p>© 2024 Tradexa AI Technologies Inc. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-white transition-colors" href="#">Status</a>
+<a class="hover:text-white transition-colors" href="#">Contact</a>
+<a class="hover:text-white transition-colors" href="#">Security</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

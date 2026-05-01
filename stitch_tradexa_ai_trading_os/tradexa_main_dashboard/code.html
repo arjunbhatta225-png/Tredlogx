@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa AI Pro OS - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#da1e28",
+                        "primary-fixed": "#d0e2ff",
+                        "surface-bright": "#ffffff",
+                        "on-primary-container": "#161616",
+                        "on-secondary-container": "#525252",
+                        "on-surface-variant": "#525252",
+                        "on-secondary-fixed-variant": "#525252",
+                        "surface": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "background": "#ffffff",
+                        "surface-container-highest": "#c6c6c6",
+                        "secondary": "#6f6f6f",
+                        "primary-fixed-dim": "#78a9ff",
+                        "primary": "#0f62fe",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#d0e2ff",
+                        "on-background": "#161616",
+                        "surface-variant": "#f4f4f4",
+                        "surface-tint": "#0f62fe",
+                        "on-tertiary-fixed": "#022d0d",
+                        "inverse-surface": "#393939",
+                        "outline": "#8d8d8d",
+                        "on-primary-fixed": "#001d6c",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#044317",
+                        "inverse-primary": "#78a9ff",
+                        "error-container": "#fff1f1",
+                        "secondary-container": "#e0e0e0",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f4f4f4",
+                        "surface-container": "#f4f4f4",
+                        "surface-dim": "#e0e0e0",
+                        "on-primary-fixed-variant": "#0043ce",
+                        "outline-variant": "#e0e0e0",
+                        "on-error-container": "#750e13",
+                        "on-secondary-fixed": "#161616",
+                        "surface-container-high": "#e0e0e0",
+                        "surface-container-low": "#f4f4f4",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#198038",
+                        "secondary-fixed": "#e0e0e0",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#42be65",
+                        "tertiary-fixed": "#a7f0ba",
+                        "on-tertiary-container": "#044317",
+                        "tertiary-container": "#a7f0ba",
+                        "on-surface": "#161616"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["IBM Plex Sans"],
+                        "display": ["IBM Plex Sans"],
+                        "body": ["IBM Plex Sans"],
+                        "label": ["IBM Plex Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .chart-gradient { background: linear-gradient(180deg, rgba(25, 128, 56, 0.2) 0%, rgba(25, 128, 56, 0) 100%); }
+        .heatmap-cell { width: 14px; height: 14px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #393939; }
+    </style>
+</head>
+<body class="bg-[#161616] text-white selection:bg-primary selection:text-white antialiased overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-12 w-full px-4 z-50 fixed top-0 bg-[#161616] border-b border-[#393939] font-['IBM_Plex_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-semibold tracking-tighter text-white">Tradexa</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-[#78a9ff] font-semibold border-b-2 border-[#0f62fe] h-12 flex items-center px-1" href="#">Dashboard</a>
+<a class="text-[#a8a8a8] hover:bg-[#262626] transition-colors h-12 flex items-center px-1" href="#">Journal</a>
+<a class="text-[#a8a8a8] hover:bg-[#262626] transition-colors h-12 flex items-center px-1" href="#">Trades</a>
+<a class="text-[#a8a8a8] hover:bg-[#262626] transition-colors h-12 flex items-center px-1" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-[#262626] px-3 py-1 text-xs font-mono border border-[#393939]">
+<span class="text-[#a8a8a8]">Balance:</span>
+<span class="text-white ml-1">$42,500.24</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1 text-[#a8a8a8] hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<button class="p-1 text-[#a8a8a8] hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+</button>
+<div class="w-7 h-7 bg-primary flex items-center justify-center text-[10px] font-bold">JD</div>
+</div>
+</div>
+</header>
+<div class="flex pt-12 h-screen">
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-4 z-40 w-64 bg-[#161616] border-r border-[#393939] pt-16">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white">analytics</span>
+</div>
+<div>
+<div class="font-bold text-white text-sm">Tradexa AI</div>
+<div class="text-[10px] text-[#a8a8a8] uppercase tracking-widest">Pro OS</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 bg-[#262626] text-[#78a9ff] border-l-4 border-[#0f62fe] font-medium text-xs transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] font-medium text-xs transition-all hover:text-white" href="#">
+<span class="material-symbols-outlined text-lg">auto_stories</span>
+<span>Journal</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] font-medium text-xs transition-all hover:text-white" href="#">
+<span class="material-symbols-outlined text-lg">swap_horiz</span>
+<span>Trades</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] font-medium text-xs transition-all hover:text-white" href="#">
+<span class="material-symbols-outlined text-lg">query_stats</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] font-medium text-xs transition-all hover:text-white" href="#">
+<span class="material-symbols-outlined text-lg">speed</span>
+<span>Performance</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-[#393939] pt-4 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#a8a8a8] hover:bg-[#262626] font-medium text-xs transition-all" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex overflow-hidden">
+<!-- Canvas -->
+<div class="flex-1 p-6 overflow-y-auto custom-scrollbar">
+<!-- KPI Section -->
+<div class="grid grid-cols-3 gap-1 mb-6">
+<div class="bg-[#262626] p-5 border border-[#393939]">
+<div class="text-[#a8a8a8] text-xs mb-1">Total P&amp;L</div>
+<div class="text-2xl font-semibold text-tertiary">+$12,450.00</div>
+<div class="text-[10px] text-tertiary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                            +12.4% this month
+                        </div>
+</div>
+<div class="bg-[#262626] p-5 border border-[#393939]">
+<div class="text-[#a8a8a8] text-xs mb-1">Win Rate</div>
+<div class="text-2xl font-semibold text-white">64%</div>
+<div class="w-full bg-[#161616] h-1 mt-4">
+<div class="bg-primary h-full w-[64%]"></div>
+</div>
+</div>
+<div class="bg-[#262626] p-5 border border-[#393939]">
+<div class="text-[#a8a8a8] text-xs mb-1">Avg RR</div>
+<div class="text-2xl font-semibold text-white">2.1:1</div>
+<div class="text-[10px] text-[#a8a8a8] mt-2 italic">Expectancy: $342 per trade</div>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Equity Curve Section -->
+<div class="col-span-8 bg-[#262626] border border-[#393939] p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-sm font-semibold text-white">Equity Curve</h3>
+<div class="flex gap-2">
+<button class="text-[10px] px-2 py-1 bg-[#161616] text-[#a8a8a8] border border-[#393939]">1D</button>
+<button class="text-[10px] px-2 py-1 bg-[#393939] text-white border border-[#4d4d4d]">1W</button>
+<button class="text-[10px] px-2 py-1 bg-[#161616] text-[#a8a8a8] border border-[#393939]">1M</button>
+</div>
+</div>
+<div class="h-64 relative border-l border-b border-[#393939]">
+<!-- SVG Chart Path Simulation -->
+<svg class="absolute bottom-0 left-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400">
+<path d="M0,400 L0,350 L100,320 L200,340 L300,280 L400,290 L500,220 L600,250 L700,180 L800,140 L900,110 L1000,50 L1000,400 Z" fill="url(#tealGradient)" opacity="0.3"></path>
+<path d="M0,350 L100,320 L200,340 L300,280 L400,290 L500,220 L600,250 L700,180 L800,140 L900,110 L1000,50" fill="none" stroke="#42be65" stroke-width="2"></path>
+<defs>
+<lineargradient id="tealGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#42be65"></stop>
+<stop offset="100%" stop-color="#42be65" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<!-- Heatmap Section -->
+<div class="col-span-4 bg-[#262626] border border-[#393939] p-6">
+<h3 class="text-sm font-semibold text-white mb-6">Profit Heatmap</h3>
+<div class="grid grid-cols-7 gap-2">
+<!-- Simulated Heatmap Grid -->
+<div class="heatmap-cell bg-tertiary"></div>
+<div class="heatmap-cell bg-tertiary/20"></div>
+<div class="heatmap-cell bg-[#393939]"></div>
+<div class="heatmap-cell bg-error/40"></div>
+<div class="heatmap-cell bg-tertiary/80"></div>
+<div class="heatmap-cell bg-tertiary"></div>
+<div class="heatmap-cell bg-tertiary/40"></div>
+<div class="heatmap-cell bg-tertiary/20"></div>
+<div class="heatmap-cell bg-[#393939]"></div>
+<div class="heatmap-cell bg-tertiary/60"></div>
+<div class="heatmap-cell bg-tertiary"></div>
+<div class="heatmap-cell bg-error/20"></div>
+<div class="heatmap-cell bg-[#393939]"></div>
+<div class="heatmap-cell bg-tertiary/20"></div>
+<div class="heatmap-cell bg-tertiary"></div>
+<div class="heatmap-cell bg-tertiary/60"></div>
+<div class="heatmap-cell bg-[#393939]"></div>
+<div class="heatmap-cell bg-error/60"></div>
+<div class="heatmap-cell bg-tertiary"></div>
+<div class="heatmap-cell bg-tertiary/20"></div>
+<div class="heatmap-cell bg-tertiary/80"></div>
+<div class="heatmap-cell bg-tertiary/40"></div>
+<div class="heatmap-cell bg-[#393939]"></div>
+<div class="heatmap-cell bg-tertiary"></div>
+<div class="heatmap-cell bg-tertiary/60"></div>
+<div class="heatmap-cell bg-error/20"></div>
+<div class="heatmap-cell bg-[#393939]"></div>
+<div class="heatmap-cell bg-tertiary"></div>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-[10px] text-[#a8a8a8]">Loss</span>
+<div class="flex gap-1">
+<div class="w-3 h-3 bg-error"></div>
+<div class="w-3 h-3 bg-error/40"></div>
+<div class="w-3 h-3 bg-[#393939]"></div>
+<div class="w-3 h-3 bg-tertiary/40"></div>
+<div class="w-3 h-3 bg-tertiary"></div>
+</div>
+<span class="text-[10px] text-[#a8a8a8]">Profit</span>
+</div>
+</div>
+<!-- Recent Trades Table -->
+<div class="col-span-12 bg-[#262626] border border-[#393939]">
+<div class="px-6 py-4 border-b border-[#393939] flex justify-between items-center">
+<h3 class="text-sm font-semibold text-white">Recent Trades</h3>
+<button class="text-xs text-[#78a9ff] hover:underline">View All</button>
+</div>
+<table class="w-full text-xs text-left">
+<thead class="bg-[#161616] text-[#a8a8a8] uppercase text-[10px] tracking-wider">
+<tr>
+<th class="px-6 py-3 font-medium">Symbol</th>
+<th class="px-6 py-3 font-medium">Side</th>
+<th class="px-6 py-3 font-medium">P&amp;L</th>
+<th class="px-6 py-3 font-medium">RR</th>
+<th class="px-6 py-3 font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#393939]">
+<tr class="hover:bg-[#323232] transition-colors">
+<td class="px-6 py-4 font-mono">NAS100</td>
+<td class="px-6 py-4 text-tertiary font-semibold">LONG</td>
+<td class="px-6 py-4 text-tertiary">+$1,240.00</td>
+<td class="px-6 py-4">3.2:1</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-tertiary/20 text-tertiary text-[10px]">CLOSED</span></td>
+</tr>
+<tr class="hover:bg-[#323232] transition-colors bg-[#1d1d1d]">
+<td class="px-6 py-4 font-mono">XAUUSD</td>
+<td class="px-6 py-4 text-error font-semibold">SHORT</td>
+<td class="px-6 py-4 text-error">-$450.00</td>
+<td class="px-6 py-4">1.0:1</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-error/20 text-error text-[10px]">CLOSED</span></td>
+</tr>
+<tr class="hover:bg-[#323232] transition-colors">
+<td class="px-6 py-4 font-mono">GBPUSD</td>
+<td class="px-6 py-4 text-tertiary font-semibold">LONG</td>
+<td class="px-6 py-4 text-tertiary">+$2,800.00</td>
+<td class="px-6 py-4">4.5:1</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-tertiary/20 text-tertiary text-[10px]">CLOSED</span></td>
+</tr>
+<tr class="hover:bg-[#323232] transition-colors bg-[#1d1d1d]">
+<td class="px-6 py-4 font-mono">EURUSD</td>
+<td class="px-6 py-4 text-tertiary font-semibold">SHORT</td>
+<td class="px-6 py-4 text-tertiary">+$890.00</td>
+<td class="px-6 py-4">2.1:1</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-tertiary/20 text-tertiary text-[10px]">CLOSED</span></td>
+</tr>
+<tr class="hover:bg-[#323232] transition-colors">
+<td class="px-6 py-4 font-mono">BTCUSD</td>
+<td class="px-6 py-4 text-error font-semibold">LONG</td>
+<td class="px-6 py-4 text-error">-$1,200.00</td>
+<td class="px-6 py-4">1.5:1</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-error/20 text-error text-[10px]">CLOSED</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: AI Insight -->
+<aside class="w-80 border-l border-[#393939] bg-[#1d1d1d] p-6 overflow-y-auto hidden xl:block">
+<div class="mb-8">
+<h2 class="text-xs font-bold uppercase tracking-widest text-[#a8a8a8] mb-4">AI Analysis</h2>
+<div class="bg-[#262626] border border-[#393939] p-5">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">neurology</span>
+<span class="text-xs font-semibold">Active Strategy Insight</span>
+</div>
+<p class="text-xs leading-relaxed text-[#c6c6c6] mb-4">
+                            Tradexa AI has detected a consistent win-rate increase during New York overlap sessions. Your current NAS100 long bias aligns with 84% of your historical success factors.
+                        </p>
+<div class="space-y-3">
+<div class="text-[10px]">
+<div class="flex justify-between mb-1">
+<span class="text-[#a8a8a8]">Psychological Edge</span>
+<span class="text-white">Optimal</span>
+</div>
+<div class="w-full bg-[#161616] h-1">
+<div class="bg-tertiary h-full w-[90%]"></div>
+</div>
+</div>
+<div class="text-[10px]">
+<div class="flex justify-between mb-1">
+<span class="text-[#a8a8a8]">Risk Exposure</span>
+<span class="text-white">Medium</span>
+</div>
+<div class="w-full bg-[#161616] h-1">
+<div class="bg-[#f1c21b] h-full w-[45%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h2 class="text-xs font-bold uppercase tracking-widest text-[#a8a8a8]">Quick Actions</h2>
+<button class="w-full py-3 bg-primary text-white font-semibold text-xs flex items-center justify-center gap-2 hover:bg-[#0043ce] transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Log New Trade
+                    </button>
+<button class="w-full py-3 border border-[#393939] text-white font-semibold text-xs flex items-center justify-center gap-2 hover:bg-[#262626] transition-colors">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+                        Write Journal Entry
+                    </button>
+</div>
+<div class="mt-8">
+<div class="h-40 w-full grayscale opacity-40 hover:opacity-100 transition-opacity relative">
+<img class="w-full h-full object-cover" data-alt="A macro close-up of a high-resolution dark mode financial interface showing complex candlestick patterns and technical analysis lines. The lighting is moody and focused with deep indigo and charcoal tones, punctuated by soft glowing neon highlights in cyan and magenta. The composition is sleek and professional, reflecting a high-end enterprise trading environment with a focus on data density and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCef46tPUkooFH2x7ttxxOvHSYfKxOKFN6Tc3hBP9VhcY-FfXFchvXHmJBfuVAiWDMGQjkYEitozaaXL2HKBhLbEuocBzMQ6uUjMdhdiWrv66UjtmqDcAFdtFDsXytbuGAXV-G1yG7Z3gWMBZo9c1Iczsjvha_hBWPDh34gW4TYpxC_PLswZBvB0dvXKYz7VbanpES37zvMVP04oyMs-Sm6VTx79I263AGt2ciO8B4Y1sL6l5vpYNc4FrZdv6a23k-a3R56cWOcHQ"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40">
+<span class="text-[10px] font-bold tracking-widest text-white uppercase border border-white/20 px-3 py-1 bg-black/60 backdrop-blur-sm">View Chart Archive</span>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa AI Coach | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#78a9ff",
+                        "inverse-primary": "#78a9ff",
+                        "on-secondary-fixed-variant": "#525252",
+                        "on-primary-container": "#161616",
+                        "outline-variant": "#e0e0e0",
+                        "surface": "#ffffff",
+                        "surface-variant": "#f4f4f4",
+                        "inverse-surface": "#393939",
+                        "inverse-on-surface": "#f4f4f4",
+                        "surface-bright": "#ffffff",
+                        "on-tertiary-fixed": "#022d0d",
+                        "surface-container-highest": "#c6c6c6",
+                        "tertiary": "#198038",
+                        "on-primary-fixed": "#001d6c",
+                        "on-secondary-container": "#525252",
+                        "tertiary-fixed-dim": "#42be65",
+                        "tertiary-container": "#a7f0ba",
+                        "secondary-container": "#e0e0e0",
+                        "on-error-container": "#750e13",
+                        "error-container": "#fff1f1",
+                        "surface-tint": "#0f62fe",
+                        "surface-container-low": "#f4f4f4",
+                        "on-surface": "#161616",
+                        "error": "#da1e28",
+                        "surface-container-high": "#e0e0e0",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#8d8d8d",
+                        "primary-fixed": "#d0e2ff",
+                        "primary-container": "#d0e2ff",
+                        "secondary": "#6f6f6f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#044317",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#161616",
+                        "secondary-fixed": "#e0e0e0",
+                        "on-tertiary-container": "#044317",
+                        "on-error": "#ffffff",
+                        "primary": "#0f62fe",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-surface-variant": "#525252",
+                        "on-secondary-fixed": "#161616",
+                        "on-primary-fixed-variant": "#0043ce",
+                        "tertiary-fixed": "#a7f0ba",
+                        "background": "#ffffff",
+                        "surface-dim": "#e0e0e0",
+                        "surface-container": "#f4f4f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["IBM Plex Sans"],
+                        "display": ["IBM Plex Sans"],
+                        "body": ["IBM Plex Sans"],
+                        "label": ["IBM Plex Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .radar-grid { clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center h-12 w-full px-4 z-50 fixed top-0 border-b border-outline-variant bg-white dark:bg-[#161616] font-['IBM_Plex_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-semibold tracking-tighter text-[#161616] dark:text-white">Tradexa</span>
+<div class="hidden md:flex items-center bg-surface-container px-3 py-1 gap-2 border-b border-outline">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-48 p-0" placeholder="Search insights..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-on-surface-variant font-medium">Balance: $42,500.24</span>
+<div class="flex gap-4">
+<button class="hover:bg-[#f4f4f4] transition-colors p-1 flex items-center">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+<button class="hover:bg-[#f4f4f4] transition-colors p-1 flex items-center">
+<span class="material-symbols-outlined text-on-surface">account_balance_wallet</span>
+</button>
+</div>
+<div class="h-8 w-8 bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="A professional headshot of a financial trader in a clean, modern studio setting. The lighting is crisp and neutral, highlighting a focused yet approachable expression. The background is a soft-focus office environment with subtle blue and grey tones consistent with an enterprise fintech brand identity. The image exudes confidence, precision, and systematic intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApueIPBZViw9T1w9oL7W9ijc1BUdMVmnmziSdomFsEAelj269pecC6ThQOdsi-uYSPOVuqwX5LePMEZqcxT-6P5myLOuRlNTVRiRkrDG4z7eaGtu7uBBon486YnwR_-5KbBS2Lh5pP-mMsJmXGQ_Ypboyqjwgq2YZ2oVnLzqcgZtbHXhAJdb2KsYLSBg6LLg4mrsob3bLkloI6Q7UB41oQhn5LEZ7NNVep5nYtacQ6FzxPIt-uXhLkxU9ArN1-O2caM5idcNoFmQ"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-4 z-40 w-64 border-r border-outline-variant bg-surface-container-low pt-16">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="h-8 w-8 bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<div class="font-bold text-[#161616] dark:text-white leading-tight">Tradexa AI</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Pro OS</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+                Journal
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+                Trades
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 bg-white text-[#0f62fe] border-l-4 border-[#0f62fe] font-['IBM_Plex_Sans'] text-xs font-semibold Active: scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined">speed</span>
+                Performance
+            </a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-4 px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#525252] hover:bg-[#e0e0e0] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-12 min-h-screen bg-background">
+<div class="max-w-[1400px] mx-auto p-8">
+<!-- Header Area -->
+<header class="flex justify-between items-end mb-8">
+<div>
+<h1 class="text-3xl font-light tracking-tight text-on-surface">AI Trading Coach</h1>
+<p class="text-on-surface-variant text-sm mt-1">Advanced behavioral analysis for the week of Oct 23 – Oct 29</p>
+</div>
+<button class="bg-tertiary text-on-tertiary px-6 py-3 text-sm font-medium hover:bg-[#044317] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">description</span>
+                    Generate Weekly AI Report
+                </button>
+</header>
+<!-- 1. Top Alert (Critical) -->
+<section class="mb-8">
+<div class="bg-error border-l-8 border-on-error-container p-6 flex items-start gap-4 shadow-sm">
+<div class="bg-white/20 p-2">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<h2 class="text-white font-bold text-lg leading-none">Critical Behavioral Alert</h2>
+<p class="text-white/90 mt-2 text-sm max-w-2xl font-medium">
+                            3 consecutive losses detected within a 45-minute window. Patterns suggest emotional fatigue and impulsive entry. Consider pausing trading for at least 4 hours to reset psychological equilibrium.
+                        </p>
+</div>
+<button class="ml-auto text-white border border-white/40 px-4 py-2 text-xs font-bold hover:bg-white/10">
+                        ACKNOWLEDGE &amp; PAUSE
+                    </button>
+</div>
+</section>
+<!-- Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- 2. Weekly Summary -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container p-6 border-b border-outline-variant">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h3 class="font-bold text-on-surface tracking-tight">Weekly Performance Executive Summary</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<p class="text-sm text-on-surface leading-relaxed italic border-l-2 border-primary pl-4 mb-4">
+                                "This week showed a significant improvement in risk management adherence, though execution speed in the NY session lagged behind optimal windows."
+                            </p>
+<ul class="space-y-3">
+<li class="flex items-start gap-2 text-xs">
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+<span>Stop-loss placement remained within 1.2% variance of planned levels.</span>
+</li>
+<li class="flex items-start gap-2 text-xs text-error">
+<span class="material-symbols-outlined text-sm">error</span>
+<span>Average hold time on winning trades decreased by 14% vs historical mean.</span>
+</li>
+<li class="flex items-start gap-2 text-xs">
+<span class="material-symbols-outlined text-primary text-sm">info</span>
+<span>Highest correlation to profit found in 'Trend Reversal' setup.</span>
+</li>
+</ul>
+</div>
+<div class="relative h-full min-h-[160px] bg-white border border-outline-variant p-2 overflow-hidden">
+<img alt="Performance Chart" class="w-full h-full object-cover" data-alt="A clean, minimalist high-density data visualization showing financial performance trends. The chart uses a sophisticated palette of IBM Blue and deep greys on a pure white background. The aesthetic is strictly professional and systematic, avoiding any unnecessary decoration. Sharp lines and clear axes define a narrative of growth and volatility analysis typical of enterprise trading software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC9xN8W1L88UAtTgm-lRe60F1MuKjX97qD3jY92jnxv6bTwGLJ8B9BW9jDGyu_UhxyStkJoQy_e8QMeg95Q0iYG8Qo_2XLmByBsLDQdUDUhAWahKzdq08d5Y7Z8YYe7snJkZP7M2jqaZ1T6dUD3XdJt_El8F13hxOwSJAXIVaeLuUZ1fcvoMJesHS3hoYDlicTd1xDxZERdSovMqw5N0IxDo-GKSAH3WBhrMLbwEsqYFbHc7DD9ZzNgpscmuXWZBwMhDLOsHhO8A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="text-[10px] font-bold text-on-surface uppercase tracking-widest bg-surface/80 px-2 py-1">Volatility Map</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Performance Metrics (Side Column) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<!-- Discipline Score Ring -->
+<div class="bg-surface-container-low border border-outline-variant p-6 text-center">
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Discipline Score</h4>
+<div class="relative w-32 h-32 mx-auto mb-6">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-outline-variant" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="80.1" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-bold text-on-surface">78</span>
+<span class="text-[10px] text-on-surface-variant">/ 100</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 text-[10px] font-medium text-on-surface-variant">
+<div class="flex flex-col gap-1">
+<span class="text-tertiary">92%</span>
+<span>Risk Mgmt</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-primary">64%</span>
+<span>Adherence</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-error">52%</span>
+<span>Psychology</span>
+</div>
+</div>
+</div>
+<!-- Consistency Trend -->
+<div class="bg-surface-container-low border border-outline-variant p-4">
+<div class="flex justify-between items-center mb-3">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Consistency</span>
+<span class="text-xs font-semibold text-tertiary">4/5 Days</span>
+</div>
+<div class="flex gap-1 h-2">
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-error"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+</div>
+</div>
+</div>
+<!-- 4. AI Insights (Stacked Bento Cards) -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-4">
+<!-- Revenge Trading -->
+<div class="bg-white border border-outline-variant p-4 hover:border-primary transition-all">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h5 class="text-xs font-bold text-on-surface">Pattern Detection</h5>
+</div>
+<p class="text-xs text-on-surface-variant mb-2">Revenge trading detected in 3 instances. High frequency of trades immediately following a loss (&gt;2% drawdown).</p>
+<div class="flex justify-between items-end">
+<span class="text-[10px] text-error font-semibold">+42% Risk Exposure</span>
+<span class="text-[10px] text-on-surface-variant">2h ago</span>
+</div>
+</div>
+<!-- Overleveraging -->
+<div class="bg-error-container border border-error/20 p-4">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-error">trending_up</span>
+<h5 class="text-xs font-bold text-on-error-container">Risk Warning</h5>
+</div>
+<p class="text-xs text-on-error-container/80 mb-3">Leverage currently averaging 8x. Historical data suggests your optimal performance peak is at 3-5x leverage.</p>
+<button class="text-[10px] font-bold text-error uppercase tracking-wider underline">Adjust Leverage Limits</button>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-4">
+<!-- London Session -->
+<div class="bg-white border border-outline-variant p-4">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<h5 class="text-xs font-bold text-on-surface">Behavioral Insight</h5>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-primary tracking-tighter">72%</span>
+<span class="text-xs font-medium text-on-surface-variant">Win Rate</span>
+</div>
+<p class="text-[10px] text-on-surface-variant uppercase mt-1 tracking-widest">London Session (8am–12pm)</p>
+<p class="text-xs mt-3 text-on-surface-variant leading-tight">Your edge is statistically superior in the morning session. Consider narrowing focus.</p>
+</div>
+<!-- Daily Loss Limit -->
+<div class="bg-primary-container/30 border border-primary/10 p-4">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h5 class="text-xs font-bold text-on-primary-container">Smart Recommendation</h5>
+</div>
+<p class="text-xs text-on-primary-container/80 leading-relaxed">
+                            Implementing a <strong class="text-primary">2% daily loss limit</strong> would have prevented 80% of your total monthly drawdown based on the last 30 days.
+                        </p>
+</div>
+</div>
+<!-- 5. Radar Chart (Hexagonal) -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low border border-outline-variant p-6 flex flex-col items-center">
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-6 w-full text-left">Discipline Map</h4>
+<div class="relative w-48 h-48">
+<!-- Radar Grid Simulation -->
+<div class="absolute inset-0 border border-outline-variant radar-grid opacity-20 scale-100"></div>
+<div class="absolute inset-0 border border-outline-variant radar-grid opacity-40 scale-75"></div>
+<div class="absolute inset-0 border border-outline-variant radar-grid opacity-60 scale-50"></div>
+<div class="absolute inset-0 border border-outline-variant radar-grid opacity-80 scale-25"></div>
+<!-- Data Plot -->
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 100 100">
+<polygon fill="rgba(15, 98, 254, 0.2)" points="50,15 85,35 90,70 50,85 15,70 10,35" stroke="#0f62fe" stroke-width="1.5"></polygon>
+</svg>
+<!-- Labels -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 text-[8px] font-bold text-on-surface-variant uppercase">Risk Mgmt</div>
+<div class="absolute top-1/4 -right-10 text-[8px] font-bold text-on-surface-variant uppercase">Psychology</div>
+<div class="absolute bottom-1/4 -right-10 text-[8px] font-bold text-on-surface-variant uppercase">Consistency</div>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 text-[8px] font-bold text-on-surface-variant uppercase">Entry Quality</div>
+<div class="absolute bottom-1/4 -left-10 text-[8px] font-bold text-on-surface-variant uppercase">Exit Quality</div>
+<div class="absolute top-1/4 -left-10 text-[8px] font-bold text-on-surface-variant uppercase">Rules Adherence</div>
+</div>
+<div class="mt-10 grid grid-cols-2 gap-x-8 gap-y-2 w-full px-2">
+<div class="flex justify-between border-b border-outline-variant pb-1">
+<span class="text-[10px] text-on-surface-variant">Volatility Fit</span>
+<span class="text-[10px] font-bold text-tertiary">A+</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-1">
+<span class="text-[10px] text-on-surface-variant">Patience</span>
+<span class="text-[10px] font-bold text-error">D-</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-1">
+<span class="text-[10px] text-on-surface-variant">Focus</span>
+<span class="text-[10px] font-bold text-on-surface">B</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-1">
+<span class="text-[10px] text-on-surface-variant">Recovery</span>
+<span class="text-[10px] font-bold text-primary">A-</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Metrics Strip -->
+<footer class="mt-8 border-t border-outline-variant pt-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase block">Profit Factor</span>
+<span class="text-xl font-light text-on-surface">2.41</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase block">Avg R:R</span>
+<span class="text-xl font-light text-on-surface">1:3.2</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase block">Trades This Week</span>
+<span class="text-xl font-light text-on-surface">14</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase block">Max Drawdown</span>
+<span class="text-xl font-light text-error">4.2%</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase block">AI Accuracy</span>
+<span class="text-xl font-light text-on-surface">88%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-10 w-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">auto_graph</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase block">Trend</span>
+<span class="text-[10px] text-tertiary font-bold">+12.4% vs LW</span>
+</div>
+</div>
+</footer>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tradexa - Reports Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "secondary": "#6f6f6f",
+                    "on-tertiary-container": "#044317",
+                    "surface-variant": "#f4f4f4",
+                    "on-secondary-fixed-variant": "#525252",
+                    "outline": "#8d8d8d",
+                    "surface-bright": "#ffffff",
+                    "secondary-container": "#e0e0e0",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#ffffff",
+                    "on-background": "#161616",
+                    "on-surface-variant": "#525252",
+                    "surface-container-high": "#e0e0e0",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#a7f0ba",
+                    "on-error-container": "#750e13",
+                    "inverse-surface": "#393939",
+                    "background": "#ffffff",
+                    "inverse-primary": "#78a9ff",
+                    "on-primary-fixed-variant": "#0043ce",
+                    "surface-dim": "#e0e0e0",
+                    "primary-container": "#d0e2ff",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#e0e0e0",
+                    "primary-fixed": "#d0e2ff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f4f4f4",
+                    "on-tertiary-fixed": "#022d0d",
+                    "on-tertiary-fixed-variant": "#044317",
+                    "on-primary-container": "#161616",
+                    "secondary-fixed": "#e0e0e0",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "surface-container-low": "#f4f4f4",
+                    "on-primary-fixed": "#001d6c",
+                    "tertiary-fixed-dim": "#42be65",
+                    "tertiary-container": "#a7f0ba",
+                    "surface-container-highest": "#c6c6c6",
+                    "on-secondary-container": "#525252",
+                    "error": "#da1e28",
+                    "surface-tint": "#0f62fe",
+                    "tertiary": "#198038",
+                    "primary": "#0f62fe",
+                    "on-surface": "#161616",
+                    "surface-container": "#f4f4f4",
+                    "primary-fixed-dim": "#78a9ff",
+                    "error-container": "#fff1f1",
+                    "on-secondary-fixed": "#161616"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans"],
+                    "display": ["IBM Plex Sans"],
+                    "body": ["IBM Plex Sans"],
+                    "label": ["IBM Plex Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar Component -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-4 z-40 bg-[#f4f4f4] dark:bg-[#161616] border-r border-[#e0e0e0] dark:border-[#393939] w-64">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary flex items-center justify-center text-white font-bold rounded-sm">T</div>
+<div>
+<h1 class="font-bold text-[#161616] dark:text-white text-lg leading-tight">Tradexa AI</h1>
+<p class="text-[10px] text-secondary font-medium tracking-widest uppercase">Pro OS</p>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+                Journal
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+                Trades
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+                Analytics
+            </a>
+<a class="bg-white dark:bg-[#262626] text-[#0f62fe] dark:text-[#78a9ff] border-l-4 border-[#0f62fe] flex items-center gap-3 px-4 py-3 transition-all font-['IBM_Plex_Sans'] text-xs font-medium Active: scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="speed">speed</span>
+                Performance
+            </a>
+</nav>
+<div class="px-2 mt-auto pt-4 border-t border-[#e0e0e0] dark:border-[#393939]">
+<a class="flex items-center gap-3 px-4 py-3 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#525252] dark:text-[#a8a8a8] hover:bg-[#e0e0e0] dark:hover:bg-[#393939] transition-all font-['IBM_Plex_Sans'] text-xs font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center h-12 w-full px-6 z-50 bg-white dark:bg-[#161616] border-b border-[#e0e0e0] dark:border-[#393939] font-['IBM_Plex_Sans'] text-sm tracking-tight sticky top-0">
+<div class="flex items-center gap-8">
+<h2 class="text-xl font-semibold tracking-tighter text-[#161616] dark:text-white">Reports</h2>
+<div class="relative flex items-center bg-[#f4f4f4] dark:bg-[#262626] px-3 py-1 border border-transparent focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-64 placeholder:text-secondary" placeholder="Search reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-xs font-medium text-secondary">Balance: <span class="text-on-background font-bold">$42,500.24</span></span>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-background hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-background hover:text-primary transition-colors" data-icon="account_balance_wallet">account_balance_wallet</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a financial trader in a modern office environment, featuring soft rim lighting and a minimalist gray background. The subject is wearing a tailored charcoal suit, exuding confidence and expertise. The photography style is high-contrast and sharp, perfectly aligning with a premium enterprise UI aesthetic that values clarity and professional excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAAAmAgmMyLrZncpvGRk7g3UxFQbnfM0T2ku0g-BUGbcpOjBtEwFE1RWjLz9ZuHjzGa2i9CvKK8rRPZRgBNufXJOvS6xd8sT0arYH4rDGqecf6xT9zJ4e7IXy3KqAI_q0qbJjXUVF9lEORBTFY3BBTxEZjZ27l0pfeC80EDwcP7LiU48r9OmhWfTjqqWBiccnuUqY3XCf0lbh82F4lNty5v6L3-7g5nWY0riRxKXQcFwBOF6VeWRw_ggkx7c7p1WpkOnWBOd-BXg"/>
+</div>
+</div>
+</div>
+</header>
+<section class="p-8 max-w-7xl mx-auto">
+<div class="mb-10">
+<h3 class="text-2xl font-semibold mb-2">Performance Reports</h3>
+<p class="text-secondary text-sm">Generate and export detailed analysis of your trading activity across all accounts.</p>
+</div>
+<!-- Bento Grid Layout for Reports -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Weekly Trader Report (Primary Hero) -->
+<div class="lg:col-span-8 bg-surface-container-low p-6 flex flex-col justify-between group border-l-4 border-primary">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold">Standard Metric</span>
+<h4 class="text-xl font-bold mt-1">Weekly Trader Report</h4>
+<p class="text-secondary text-xs mt-2 max-w-md">Comprehensive analysis of win rates, profit factor, and drawdown over the last 7 trading days.</p>
+</div>
+<div class="bg-white p-2 shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<div class="bg-white p-6 my-4 border border-outline-variant h-48 flex items-end gap-2 relative">
+<div class="absolute inset-0 p-4 opacity-10 pointer-events-none overflow-hidden">
+<img alt="Chart background" class="w-full h-full object-cover" data-alt="A clean, abstract architectural visualization of interlocking glass prisms illuminated by soft morning light. The composition is highly geometric and minimalist, emphasizing clean lines and structured transparency. The overall aesthetic is one of corporate sophistication, utilizing a palette of stark whites and deep professional blues to convey a sense of analytical depth and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBAzu7bwTg3zuh6QOTMWjztt4HGvh28OylQklHID45zYyCRNSdlWhoLd7cXkoaMJhhnMX9vdvbVX2lwJoW9J9oV7Jfgh6W2YOyOPSG8PpSxoffkw6picXiFJBExbHW9KWcq3bLHsB3S6ITa89Ug7vIj16or7D60aqjxsbNXab5wrzeCLV57lA1eXjw5Z91vN6KL_Bm1focjsapJKbqOXSursbA2bYuxaDplynrL5Phi9egtKnFuS7fZh8JfjMNKnZPLlpvbDsEvw"/>
+</div>
+<!-- Mock Chart Bars -->
+<div class="flex-1 bg-primary h-[40%]"></div>
+<div class="flex-1 bg-primary h-[65%]"></div>
+<div class="flex-1 bg-primary h-[55%]"></div>
+<div class="flex-1 bg-primary h-[85%]"></div>
+<div class="flex-1 bg-primary h-[70%]"></div>
+<div class="flex-1 bg-primary h-[95%]"></div>
+<div class="flex-1 bg-primary h-[80%]"></div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-8">
+<div>
+<p class="text-[10px] text-secondary font-medium">WIN RATE</p>
+<p class="text-lg font-bold">68.4%</p>
+</div>
+<div>
+<p class="text-[10px] text-secondary font-medium">PROFIT</p>
+<p class="text-lg font-bold text-tertiary">+$4,210.00</p>
+</div>
+</div>
+<button class="bg-primary text-white px-6 py-3 flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors font-semibold text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Download PDF
+                        </button>
+</div>
+</div>
+<!-- Monthly Executive Report -->
+<div class="lg:col-span-4 bg-surface-container-low p-6 flex flex-col border border-outline-variant">
+<div class="mb-8">
+<span class="text-[10px] uppercase tracking-widest text-secondary font-bold">Strategic Review</span>
+<h4 class="text-xl font-bold mt-1">Monthly Executive</h4>
+<p class="text-secondary text-xs mt-2">High-level summary for stakeholders and account management.</p>
+</div>
+<div class="flex-1 flex flex-col justify-center space-y-4 mb-8">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-xs text-on-surface">Total Return</span>
+<span class="text-xs font-bold text-tertiary">+12.4%</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-xs text-on-surface">Sharpe Ratio</span>
+<span class="text-xs font-bold">2.14</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-xs text-on-surface">Equity Peak</span>
+<span class="text-xs font-bold">$44,120</span>
+</div>
+</div>
+<button class="w-full border border-primary text-primary px-4 py-3 flex items-center justify-center gap-2 hover:bg-primary-container transition-colors font-semibold text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+                        Download PDF
+                    </button>
+</div>
+<!-- Tax Summary Card -->
+<div class="lg:col-span-6 bg-surface-container-low p-6 border border-outline-variant group">
+<div class="flex items-start justify-between mb-8">
+<div>
+<h4 class="text-lg font-bold">Tax Summary</h4>
+<p class="text-secondary text-xs mt-1">Annual realized gains and losses for fiscal reporting.</p>
+</div>
+<div class="text-primary opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-4xl" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<div class="bg-[#f4f4f4] dark:bg-[#262626] p-4 mb-6 grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-secondary uppercase font-bold">Fiscal Year</p>
+<p class="text-sm font-semibold">2023-24</p>
+</div>
+<div>
+<p class="text-[10px] text-secondary uppercase font-bold">Realized P/L</p>
+<p class="text-sm font-semibold text-tertiary">+$182,491.00</p>
+</div>
+</div>
+<button class="w-full bg-on-background text-white px-4 py-3 flex items-center justify-center gap-2 hover:bg-secondary transition-colors font-semibold text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                        Download PDF
+                    </button>
+</div>
+<!-- Mentor Coaching Report -->
+<div class="lg:col-span-6 bg-surface-container-low p-6 border border-outline-variant group">
+<div class="flex items-start justify-between mb-8">
+<div>
+<h4 class="text-lg font-bold">Mentor Coaching</h4>
+<p class="text-secondary text-xs mt-1">Psychological patterns and execution behavioral analysis.</p>
+</div>
+<div class="text-tertiary opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-4xl" data-icon="psychology">psychology</span>
+</div>
+</div>
+<div class="flex gap-3 mb-6">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold uppercase">Consistency: High</span>
+<span class="px-2 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold uppercase">Patience: Optimal</span>
+</div>
+<button class="w-full bg-on-background text-white px-4 py-3 flex items-center justify-center gap-2 hover:bg-secondary transition-colors font-semibold text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                        Download PDF
+                    </button>
+</div>
+</div>
+<!-- Recent Exports Table Section -->
+<div class="mt-12">
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-lg font-bold">Recent Exports</h4>
+<button class="text-xs text-primary font-semibold hover:underline">View all history</button>
+</div>
+<div class="overflow-hidden border border-outline-variant">
+<table class="w-full text-left text-sm border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant">
+<th class="px-4 py-3 font-semibold text-xs">REPORT NAME</th>
+<th class="px-4 py-3 font-semibold text-xs">DATE GENERATED</th>
+<th class="px-4 py-3 font-semibold text-xs">FORMAT</th>
+<th class="px-4 py-3 font-semibold text-xs">STATUS</th>
+<th class="px-4 py-3 font-semibold text-xs text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-4 py-4">Weekly_Performance_Q4_W12.pdf</td>
+<td class="px-4 py-4 text-secondary">Oct 24, 2023 • 14:22</td>
+<td class="px-4 py-4"><span class="bg-secondary-container px-2 py-0.5 text-[10px] font-bold uppercase">PDF</span></td>
+<td class="px-4 py-4"><span class="flex items-center gap-1.5 text-tertiary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Ready</span></td>
+<td class="px-4 py-4 text-right"><button class="text-primary material-symbols-outlined text-lg" data-icon="download">download</button></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="px-4 py-4">Executive_Summary_September.pdf</td>
+<td class="px-4 py-4 text-secondary">Oct 01, 2023 • 09:00</td>
+<td class="px-4 py-4"><span class="bg-secondary-container px-2 py-0.5 text-[10px] font-bold uppercase">PDF</span></td>
+<td class="px-4 py-4"><span class="flex items-center gap-1.5 text-tertiary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Ready</span></td>
+<td class="px-4 py-4 text-right"><button class="text-primary material-symbols-outlined text-lg" data-icon="download">download</button></td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-4 py-4">Custom_Journal_Export_v2.csv</td>
+<td class="px-4 py-4 text-secondary">Sep 28, 2023 • 18:45</td>
+<td class="px-4 py-4"><span class="bg-secondary-container px-2 py-0.5 text-[10px] font-bold uppercase">CSV</span></td>
+<td class="px-4 py-4"><span class="flex items-center gap-1.5 text-tertiary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Ready</span></td>
+<td class="px-4 py-4 text-right"><button class="text-primary material-symbols-outlined text-lg" data-icon="download">download</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</body></html>
